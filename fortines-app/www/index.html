@@ -327,7 +327,7 @@ body{background:var(--bg);color:var(--parch);font-family:var(--f-body);overflow:
        <section class="page" data-v="vHome">
       <div class="sheet" id="vHome">
         <h1>Fortines</h1>
-        <p class="sub">Patriotas contra realistas · prototipo v0.4</p>
+        <p class="sub">Patriotas contra realistas · prototipo v0.5</p>
         <div class="wallet"><span class="coin"></span><b class="coins-n">0</b> monedas</div>
         <div class="stack">
           <button class="btn" id="goCamp">Campaña</button>
@@ -339,7 +339,7 @@ body{background:var(--bg);color:var(--parch);font-family:var(--f-body);overflow:
        <section class="page" data-v="vCmds">
       <div class="sheet" id="vCmds">
         <h2>Comandantes y sus órdenes</h2>
-        <p class="sub small">Cada comandante tiene una habilidad que funciona toda la partida y una orden especial que usás una sola vez, con el botón dorado al lado de la moral.</p>
+        <p class="sub small">Cada comandante tiene una habilidad que funciona toda la partida y una orden especial que usás una sola vez, con el botón dorado al lado de los pertrechos.</p>
         <div id="cmdInfo" class="cmdinfo"></div>
       </div>
        </section>
@@ -348,12 +348,18 @@ body{background:var(--bg);color:var(--parch);font-family:var(--f-body);overflow:
         <h2>Cómo se juega</h2>
         <div class="detail help">
           <p><b>Objetivo.</b> Derribá la Comandancia enemiga y ganás al toque. Si se termina el tiempo (3 minutos), gana quien haya tirado más fortines. Si hay empate, viene 1 minuto de muerte súbita.</p>
-          <p><b>La moral.</b> Es la energía para jugar cartas: la barra azul de abajo, de 0 a 10. Arranca en 5 y sube 1 punto cada 2,8 segundos. En el último minuto sube al doble. Cada carta cuesta lo que marca su sello rojo.</p>
+          <p><b>Lo que hace distinto a Fortines.</b> Acá no gana el que pega más fuerte: gana el que quiebra al otro. Las tropas se asustan, el terreno esconde y los recursos se pelean.</p>
+          <p><b>Pertrechos.</b> Son los recursos para jugar cartas: la barra azul de abajo, de 0 a 10. Arranca en 5 y se va llenando sola. En el último minuto se llena al doble de rápido. Cada carta cuesta lo que marca su sello rojo.</p>
+          <p><b>Las postas.</b> En el medio de cada mitad del campo hay una posta con su bandera. Cada posta que tenés te da 25% más de pertrechos. Para tomar la del rival, llevá tropas y quedate al lado sin enemigos cerca hasta que se complete el círculo. Si te sacan la tuya, te quedás corto de recursos.</p>
+          <p><b>La moral de las tropas.</b> Cada tropa tiene una barrita amarilla de moral, debajo de la vida. Baja cuando recibe daño, cuando ven caer compañeros, con las cargas de caballería y con las explosiones. Si llega a cero, la tropa <b>se desbanda</b>: levanta un trapo blanco y huye hacia su lado unos segundos antes de volver. Los próceres (Juana Azurduy, Sargento Cabral) y el Tambor sostienen la moral de los que están cerca, y la Arenga reagrupa a los que huyen. Patricios y Granaderos aguantan más; Milicianos y Montoneras se asustan rápido.</p>
+          <p><b>El pastizal.</b> Hay cuatro manchas de pasto alto cerca de los puentes. Los gauchos (Chasqui, Baqueano, Blandengues, Montoneras, Lanceros, Juana y sus guerrilleros) se esconden ahí: el rival no los ve ni les puede tirar. Si atacan desde el pasto hacen una <b>emboscada</b>: pegan 50% más y asustan al enemigo.</p>
+          <p><b>La quema.</b> La carta Quema de pastizal prende fuego el pasto o la zona que elijas. El fuego quema a todos los que estén adentro, también a los tuyos, y saca a los escondidos. El pasto quemado tarda en volver a crecer.</p>
+          <p><b>La lluvia y el río.</b> A veces se larga a llover: la pólvora se moja y los tiradores, los fortines y los cañones fallan más. Si llueve un rato, el río crece en uno de los puentes y las tropas lo cruzan muy despacio.</p>
           <p><b>Desplegar.</b> Tocá una carta y después tu mitad del campo, o arrastrala. Las tropas y estructuras van solo en tu zona. Los hechizos y el Baqueano van a cualquier lado.</p>
-          <p><b>La orden del comandante.</b> Es el botón dorado al lado de la moral. Cada comandante tiene una orden especial que se usa una sola vez por partida. Por ejemplo, el Cruce de los Andes de San Martín te deja desplegar hasta la orilla del río durante 10 segundos.</p>
+          <p><b>La orden del comandante.</b> Es el botón dorado al lado de los pertrechos. Cada comandante tiene una orden especial que se usa una sola vez por partida. Por ejemplo, el Cruce de los Andes de San Martín te deja desplegar hasta la orilla del río durante 10 segundos.</p>
           <p><b>Fortines y Comandancia.</b> Los fortines disparan solos a todo lo que se acerca. La Comandancia está en guardia y solo dispara si la atacan o si cae uno de tus fortines.</p>
           <p><b>Las cartas.</b> El marco indica la rareza: madera para Común, acero azul para Rara, violeta para Épica y dorado para Legendaria. La franja del nombre indica el tipo: verde para tropas, roja para hechizos y ocre para estructuras. Debajo de la ilustración ves la vida y el daño.</p>
-          <p><b>Desbloqueos.</b> Arrancás con 11 cartas. El resto se gana ganando batallas de la campaña.</p>
+          <p><b>Desbloqueos.</b> Arrancás con 13 cartas. El resto se gana ganando batallas de la campaña.</p>
           <p><b>Niveles.</b> Cada batalla te da monedas y cartas repetidas. Con suficientes cartas y monedas subís una carta de nivel: cada nivel le suma 10% de vida y daño. Hay 5 niveles, y cada uno pide más cartas.</p>
           <p><b>Tienda del día.</b> Todos los días hay 6 artículos nuevos: uno gratis y cinco que se compran con monedas.</p>
         </div>
@@ -427,7 +433,7 @@ body{background:var(--bg);color:var(--parch);font-family:var(--f-body);overflow:
       <div class="moral" aria-label="Moral">
         <div class="fill" id="moralFill"></div>
         <div class="ticks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <span class="num" id="moralNum">5</span><span class="lab">Moral</span>
+        <span class="num" id="moralNum">5</span><span class="lab" id="moralLab">Pertrechos</span>
       </div>
       <button class="mute" id="muteBtn" aria-label="Activar o silenciar el sonido">&#9834;</button>
       <button class="order" id="orderBtn">Orden</button>
@@ -484,6 +490,7 @@ const CARDS={
     look:{mount:'#6b4a2a',uniform:true,hat:'tallshako',weapon:'musket',coat:['#7a1f22','#1f3a5a'],trimC:['#e8c45a','#e8c45a'],beltC:'#e8c45a',plumeC:['#f2efe6','#c7372b'],pantsC:'#e8dfc8'},desc:'2 jinetes con carabina: disparan montados, a distancia. Le pegan al Globo.'},
   metralla:{name:'Cañón de metralla',short:'Metralla',type:'troop',rar:'Épica',cost:5,count:1,hp:600,dmg:150,hs:2.4,spd:22,range:92,r:9,ranged:true,proj:'grape',splash:30,groundOnly:true,
     look:{cannon:true,grape:true},desc:'Dispara metralla contra tropas: daño en área. No le pega a edificios ni al Globo.'},
+  quema:{name:'Quema de pastizal',short:'Quema',type:'spell',rar:'Común',cost:3,radius:30,dmg:45,desc:'Prende fuego el pastizal o la zona que elijas: quema a todos los que estén adentro, de los dos bandos, y saca a los escondidos.'},
   bateria:{name:'Batería',type:'build',rar:'Rara',cost:4,hp:800,life:35,r:13,range:105,dmg:70,hs:1.0,desc:'Parapeto con tiradores: dispara a tropas y globos durante 35 s.'},
   globo:{name:'Globo aerostático',short:'Globo',type:'troop',rar:'Épica',cost:5,count:1,hp:950,dmg:420,hs:2.6,spd:30,range:3,r:9,air:true,bOnly:true,
     look:{balloon:true},desc:'Vuela directo a los edificios y les tira bombas. Solo le pegan las tropas que disparan, los fortines y la Batería.'},
@@ -516,6 +523,7 @@ const TIPS={
   pulperia:['Presión constante y defensa','Baqueano y Barril'],
   juana:['Romper la línea enemiga','Boleadoras y grupos de Pardos'],
   cabral:['Salvar a una tropa clave','Descarga: cae enseguida'],
+  quema:['Sacar emboscadas y frenar hordas en el pasto','Tus propias tropas: el fuego quema a todos'],
   cazadores:['Bajar al Globo y a tropas lentas desde lejos','Caballería y Chasqui'],
   husares:['Hostigar y bajar Globos rápido','Lanceros y Descarga'],
   metralla:['Barrer grupos de Milicianos, Montoneras y Pardos','Globo y caballería que lo flanquea'],
@@ -542,6 +550,7 @@ const HIST={
   trinchera:'Zanjas, parapetos y barricadas para cubrirse del fuego. En la Defensa de 1807, los porteños se atrincheraron en calles y azoteas.',
   pulperia:'El almacén y bar del campo, donde se juntaban los gauchos. También era un lugar de noticias y de reclutamiento.',
   juana:'Juana Azurduy peleó en el Alto Perú junto a su esposo, Manuel Ascencio Padilla. Fue nombrada teniente coronela en 1816 y, en 2009, Argentina la ascendió a generala.',
+  quema:'Quemar los pastos era una táctica real en la pampa: se usaba para frenar el avance del enemigo, dejar sin pasto a sus caballos o hacer salir a los que estaban escondidos.',
   cazadores:'Infantería ligera de tiradores elegidos. Peleaban dispersos, aprovechando el terreno, y apuntaban a los oficiales enemigos.',
   husares:'Juan Martín de Pueyrredón organizó un cuerpo de Húsares en 1806 para enfrentar a los ingleses. Era caballería ligera, con sable y carabina.',
   metralla:'La metralla era una lata o bolsa llena de balas de plomo que el cañón disparaba de cerca, como una escopeta gigante. Contra tropas en fila era devastadora.',
@@ -557,12 +566,12 @@ const COMMANDERS={
     look:{uniform:true,granadero:true,hat:'bicorne',weapon:'saber',mount:'#2f2118'}},
   belgrano:{name:'Manuel Belgrano',short:'Belgrano',
     pas:'Tropas cerca de tus fortines con +20% de vida.',ord:'La Bandera',ordShort:'La\nBandera',dur:8,
-    ordDesc:'8 s: tus tropas van 30% más rápido y no se pueden aturdir.',
+    ordDesc:'8 s: tus tropas van 30% más rápido y no se pueden aturdir ni desbandar.',
     deck:['patricios','pardos','canon','trinchera','arenga','pulperia','tiradores','descarga'],mech:'def',
     look:{uniform:true,hat:'bicorne',weapon:'flag'}},
   guemes:{name:'Martín Miguel de Güemes',short:'Güemes',
     pas:'Gauchos y montoneras 20% más rápidos.',ord:'Guerra de recursos',ordShort:'Guerra de\nrecursos',dur:6,
-    ordDesc:'6 s: el rival junta moral a la mitad de velocidad.',
+    ordDesc:'6 s: el rival junta pertrechos a la mitad de velocidad.',
     deck:['montoneras','blandengues','baqueano','chasqui','boleadoras','barril','juana','tambor'],mech:'fast',
     look:{poncho:['#9b2f22','#9b2f22'],hat:'gaucho',weapon:'saber',mount:'#5a3a22'}}
 };
@@ -570,7 +579,7 @@ const COMMANDERS={
 /* ---------- más comandantes patriotas ---------- */
 Object.assign(COMMANDERS,{
   liniers:{name:'Santiago de Liniers',short:'Liniers',mech:'pueblo',
-    pas:'Los Milicianos cuestan 1 de moral menos.',ord:'Reconquista',dur:1,
+    pas:'Los Milicianos cuestan 1 de pertrechos menos.',ord:'Reconquista',dur:1,
     ordDesc:'Aparecen 3 Milicianos frente a cada uno de tus fortines.',
     deck:['milicianos','patricios','tiradores','pulperia','trinchera','descarga','pardos','canon'],
     look:{uniform:true,hat:'bicorne',weapon:'saber'}},
@@ -580,6 +589,13 @@ Object.assign(COMMANDERS,{
     deck:['granaderos','blandengues','montoneras','lanceros','tiradores','boleadoras','barril','canon'],
     look:{uniform:true,hat:'bicorne',weapon:'saber',mount:'#4b3220'}}
 });
+/* quién se esconde en el pastizal y cuánto aguanta el miedo (menos = más firme) */
+['chasqui','baqueano','blandengues','montoneras','lanceros','guerrillero','juana'].forEach(k=>{if(CARDS[k])CARDS[k].hide=true});
+Object.entries({patricios:.6,pardos:.75,granaderos:.7,husares:.85,cazadores:.9,milicianos:1.3,montoneras:1.2,chasqui:1.2,lanceros:.95,tambor:.8}).forEach(([k,v])=>{if(CARDS[k])CARDS[k].brave=v});
+['chasqui','baqueano','blandengues','montoneras','lanceros','guerrillero'].forEach(k=>{if(CARDS[k]&&CARDS[k].desc&&!/pastizal/.test(CARDS[k].desc))CARDS[k].desc+=' Se esconde en el pastizal.'});
+CARDS.juana.desc+=' Nunca se desbanda y sostiene la moral cerca.';CARDS.cabral.desc+=' Nunca se desbanda.';
+CARDS.tambor.desc='No ataca. +25% de velocidad de ataque a los cercanos y les sostiene la moral.';
+CARDS.arenga.desc='Cura el 30% de la vida, da +35% de daño por 6 s y reagrupa a los que huyen.';
 const PATRIOTS=['sanmartin','belgrano','guemes','liniers','alvear'];
 const FACTIONS={esp:'Realistas',uk:'Británicos',bra:'Imperio del Brasil'};
 
@@ -606,14 +622,14 @@ Object.assign(COMMANDERS,{
   maroto:{name:'Rafael Maroto',short:'Maroto',realista:true,mech:'cav',pas:'Su caballería hace +15% de daño.',ord:'Carga de dragones',dur:10,
     ordDesc:'10 s: despliega hasta la orilla del río.',look:{uniform:true,hat:'morrion',weapon:'saber',mount:'#2f2118'}},
   osorio:{name:'Mariano Osorio',short:'Osorio',realista:true,mech:'fast',pas:'Sus jinetes ligeros van 20% más rápido.',ord:'Sorpresa nocturna',dur:6,
-    ordDesc:'6 s: vos juntás moral a la mitad de velocidad.',look:{uniform:true,hat:'bicorne',weapon:'flag',mount:'#4b3220'}}
+    ordDesc:'6 s: vos juntás pertrechos a la mitad de velocidad.',look:{uniform:true,hat:'bicorne',weapon:'flag',mount:'#4b3220'}}
 });
 
 /* ---------- campaña: el camino de batallas ---------- */
 const LEVELS=[
   {id:'reconquista',war:'Invasiones Inglesas',name:'Reconquista',year:1806,place:'Plaza Mayor de Buenos Aires',theme:'pampa',faction:'uk',pCmd:'liniers',eCmd:'beresford',
     brief:'Los británicos ocuparon Buenos Aires. Liniers llega desde Montevideo y, con el pueblo en armas, va a recuperar la ciudad.',
-    mod:'Rival novato: junta moral más lento.',reward:['barril'],
+    mod:'Rival novato: junta pertrechos más lento.',reward:['barril'],
     eDeck:['tiradores','patricios','milicianos','lanceros','descarga','pardos','trinchera','chasqui'],
     diff:{regen:.74,think:1.5,hpMul:.8,spellTh:5,reserve:1.4,startMoral:4}},
   {id:'defensa',war:'Invasiones Inglesas',name:'Defensa',year:1807,place:'Calles de Buenos Aires',theme:'pampa',faction:'uk',pCmd:'liniers',eCmd:'whitelocke',
@@ -633,7 +649,7 @@ const LEVELS=[
     diff:{regen:.92,think:1.15,hpMul:.96,spellTh:4,reserve:1.1,startMoral:5}},
   {id:'sanlorenzo',war:'Guerra de la Independencia',name:'San Lorenzo',year:1813,place:'Convento de San Carlos, a orillas del Paraná',theme:'litoral',faction:'esp',pCmd:'sanmartin',eCmd:'zabala',
     brief:'El bautismo de fuego de los Granaderos a Caballo. Los realistas desembarcan del río para saquear la costa.',
-    mod:'Desembarco: el rival arranca con 7 de moral.',reward:['granaderos','cabral'],
+    mod:'Desembarco: el rival arranca con 7 de pertrechos.',reward:['granaderos','cabral'],
     eDeck:['tiradores','patricios','canon','milicianos','descarga','barril','pardos','trinchera'],
     diff:{regen:.97,think:1.05,hpMul:1,spellTh:3.7,reserve:1.05,startMoral:7}},
   {id:'salta',war:'Guerra de la Independencia',name:'Salta',year:1813,place:'Campo de Castañares',theme:'norte',faction:'esp',pCmd:'belgrano',eCmd:'tristan',
@@ -649,7 +665,7 @@ const LEVELS=[
   {id:'guerragaucha',war:'Guerra de la Independencia',name:'Guerra Gaucha',year:1817,place:'Quebrada de Humahuaca y Salta',theme:'norte',faction:'esp',pCmd:'guemes',eCmd:'laserna',
     brief:'La Serna invade el norte con un ejército veterano. Güemes y sus gauchos lo desgastan sin darle respiro.',
     mod:'La Serna trae caballería y artillería.',reward:['juana'],
-    eDeck:['granaderos','metralla','tiradores','patricios','barril','descarga','pardos','globo'],
+    eDeck:['granaderos','metralla','tiradores','patricios','barril','quema','pardos','globo'],
     diff:{regen:1.1,think:.85,hpMul:1.1,spellTh:3.1,reserve:.9,startMoral:6}},
   {id:'maipu',war:'Guerra de la Independencia',name:'Maipú',year:1818,place:'Llano de Maipú, Chile',theme:'andes',faction:'esp',pCmd:'sanmartin',eCmd:'osorio',
     brief:'La batalla decisiva por la independencia de Chile. Osorio viene envalentonado tras Cancha Rayada.',
@@ -658,11 +674,11 @@ const LEVELS=[
     diff:{regen:1.15,think:.78,hpMul:1.2,spellTh:3,reserve:.85,startMoral:6}},
   {id:'ituzaingo',war:'Guerra del Brasil',name:'Ituzaingó',year:1827,place:'Paso del Rosario, Río Grande del Sur',theme:'pampa',faction:'bra',pCmd:'alvear',eCmd:'barbacena',
     brief:'La gran batalla de la guerra contra el Imperio del Brasil. Alvear lanza su caballería sobre el ejército imperial.',
-    mod:'Batalla final: el rival junta moral más rápido.',reward:[],
+    mod:'Batalla final: el rival junta pertrechos más rápido.',reward:[],
     eDeck:['patricios','husares','globo','granaderos','barril','descarga','metralla','bateria'],
     diff:{regen:1.22,think:.72,hpMul:1.2,spellTh:2.9,reserve:.8,startMoral:6}}
 ];
-const STARTER=['chasqui','milicianos','tiradores','lanceros','patricios','boleadoras','descarga','trinchera','baqueano','pardos','canon','cazadores'];
+const STARTER=['chasqui','milicianos','tiradores','lanceros','patricios','boleadoras','descarga','trinchera','baqueano','pardos','canon','cazadores','quema'];
 const FREE_DIFF={regen:1,think:1,hpMul:1,spellTh:3.4,reserve:1,startMoral:5};
 const THEMES={
   pampa:{base:['#5d6a3c','#66713f','#56633a'],dry:.45,trees:'ombu',water:['#3b4f48','#4a6460','#4d6862','#34463f']},
@@ -796,6 +812,7 @@ const SFX=(()=>{
     init,musicOn,musicOff,
     suspend(){try{if(ac&&ac.state==='running')ac.suspend()}catch(e){}},
     resume(){try{if(ac&&ac.state==='suspended'&&!document.hidden)ac.resume()}catch(e){}},get trackName(){return mGain?trackName():''},TRACKS_:()=>TRACKS,BATTLE_:()=>BATTLE,
+    rout(){if(!can('rout',.6))return;tone(520,.35,{type:'sawtooth',gain:.04,f2:260,lp:1200});noise(.25,{freq:900,q:.8,gain:.08})},
     levelUp(){if(!can('levelUp',.5))return;[523,659,784,1047].forEach((n,i)=>{tone(n,.5,{type:'triangle',gain:.11,when:i*.12,sus:true});tone(n*2,.35,{gain:.03,when:i*.12})});
       tone(1047,1.4,{type:'triangle',gain:.12,when:.5,sus:true});tone(1319,1.3,{type:'sine',gain:.07,when:.5,sus:true});tone(1568,1.2,{type:'sine',gain:.05,when:.58,sus:true});
       for(let i=0;i<8;i++)tone(2000+Math.random()*1800,.25,{gain:.025,when:.55+i*.1})},
@@ -1333,6 +1350,7 @@ function newGame(opts){
   G={t:0,time:180,phase:'play',units:[],builds:[],proj:[],parts:[],fx:[],decals:[],diff,faction,
     side:{p:mkSide('p',pC,deckFor(pC)),e:mkSide('e',eC,eDeck,diff.regen)},result:null};
   G.side.e.moral=diff.startMoral;
+  setupField(theme,lv);
   if(lv)G.eLvl=[1,1,1,2,2,2,3,3,3,4][opts.level]||4;
   else{const dk=deckFor(pC);G.eLvl=Math.max(1,Math.round(dk.reduce((a,k)=>a+cardLv(k),0)/dk.length))}
   const mk=(kind,side,x,y,lane)=>{const hp=Math.round((kind==='fort'?1800:3200)*(side==='e'?diff.hpMul:1));
@@ -1347,6 +1365,73 @@ function newGame(opts){
   if(!opts.demo){SFX.musicOn(.22,'battle');SFX.bugle();G.banner={text:lv?lv.name+' · '+lv.year:'¡A la carga!',side:'n',t:0}}
 }
 const enemyOf=s=>s==='p'?'e':'p';
+
+/* =========================================================
+   TERRENO VIVO, POSTAS Y CLIMA
+   ========================================================= */
+const GRASS_SPOTS=[[80,356],[280,244],[280,356],[80,244]];
+function makeGrass(x,y){const R=mulberry(Math.round(x*7+y*13));const blades=[];
+  for(let i=0;i<150;i++){const a=R()*TAU,d=Math.sqrt(R());const bx=x+Math.cos(a)*d*31,by=y+Math.sin(a)*d*15;
+    blades.push({x:bx,y:by,l:5+R()*6,lean:(R()-.5)*.8,c:R()<.5?0:R()<.7?1:2,ph:R()*6})}
+  blades.sort((a,b)=>a.y-b.y);return{x,y,rx:32,ry:16,blades,burnT:0,gone:0}}
+function setupField(theme,lv){
+  G.grass=GRASS_SPOTS.map(([x,y])=>makeGrass(x,y));
+  G.postas=[{x:180,y:378,owner:'p',prog:0,r:4,isPosta:true,dead:false},{x:180,y:222,owner:'e',prog:0,r:4,isPosta:true,dead:false}];
+  G.fires=[];G.wind=Math.random()<.5?-1:1;
+  const wet={litoral:.85,pampa:.65,norte:.4,andes:.5}[theme]||.6;
+  G.rainAt=Math.random()<wet?rnd(35,75):1e9;G.rain=0;G.rainLeft=0;G.flood=-1;G.floodT=0;G.wetMsgT=0;
+  G.broken={p:0,e:0};G.lastRoutLbl=0;
+}
+function inGrass(u){if(!G.grass)return null;for(const g of G.grass){if(g.gone>0||g.burnT>0)continue;const dx=(u.x-g.x)/g.rx,dy=(u.y-g.y)/g.ry;if(dx*dx+dy*dy<1)return g}return null}
+function updateField(dt){
+  // pastizal: escondidos
+  for(const u of G.units){if(u.dead)continue;u.revealT=Math.max(0,(u.revealT||0)-dt);
+    u.hidden=!!(u.d.hide&&!isAir(u)&&u.deploy<=0&&u.revealT<=0&&!(u.rout>0)&&inGrass(u))}
+  for(const g of G.grass){if(g.burnT>0){g.burnT-=dt;if(Math.random()<dt*30)addPart(Math.random()<.6?'fire':'dark',g.x+rnd(-g.rx,g.rx)*.85,g.y+rnd(-g.ry,g.ry)*.8,{vx:G.wind*rnd(4,12),vy:rnd(-24,-8),life:rnd(.6,1.4),size:rnd(5,11),alpha:.8,grow:9});
+      if(g.burnT<=0){g.gone=25;G.decals.push({x:g.x,y:g.y,type:'scorch',r:30})}}
+    else if(g.gone>0)g.gone-=dt}
+  // fuego: quema a todos los que estén adentro
+  for(const f of G.fires){f.t-=dt;f.x+=G.wind*4*dt;
+    if(Math.random()<dt*22)addPart(Math.random()<.65?'fire':'dark',f.x+rnd(-f.r,f.r)*.8,f.y+rnd(-f.r,f.r)*.5,{vx:G.wind*rnd(4,12),vy:rnd(-24,-8),life:rnd(.5,1.2),size:rnd(5,10),alpha:.8,grow:8})}
+  G.fires=G.fires.filter(f=>f.t>0);
+  const zones=G.fires.map(f=>({x:f.x,y:f.y,rx:f.r,ry:f.r*.6,dps:f.dps})).concat(G.grass.filter(g=>g.burnT>0).map(g=>({x:g.x,y:g.y,rx:g.rx,ry:g.ry,dps:g.dps||45})));
+  for(const z of zones)for(const u of G.units){if(u.dead||isAir(u)||u.deploy>0)continue;const dx=(u.x-z.x)/z.rx,dy=(u.y-z.y)/z.ry;
+    if(dx*dx+dy*dy<1){u.revealT=1.5;hurt(u,z.dps*dt);scare(u,10*dt)}}
+  // postas: se toman parándose al lado sin enemigos cerca
+  for(const ps of G.postas){let np=0,ne=0;for(const u of G.units){if(u.dead||isAir(u)||u.deploy>0||u.rout>0)continue;if(Math.hypot(u.x-ps.x,u.y-ps.y)<24){u.side==='p'?np++:ne++}}
+    const who=np&&!ne?'p':ne&&!np?'e':null;
+    if(who&&who!==ps.owner){ps.prog=Math.min(1,ps.prog+dt*(.22+.08*Math.min(3,who==='p'?np:ne)));ps.cap=who;
+      if(ps.prog>=1){ps.owner=who;ps.prog=0;ps.cap=null;SFX.coin();G.fx.push({type:'label',x:ps.x,y:ps.y-22,text:who==='p'?'¡Posta tomada!':'¡Perdiste la posta!',t:0,dur:2,side:who})}}
+    else if(!who||who===ps.owner)ps.prog=Math.max(0,ps.prog-dt*.3)}
+  // lluvia y crecida
+  const el=180-G.time+(G.phase==='sudden'?180:0);
+  if(!G.rain&&el>=G.rainAt){G.rain=1;G.rainLeft=18;G.rainAt=el+rnd(55,80);G.banner={text:'Se larga a llover',sub:'La pólvora se moja: los tiradores y los cañones fallan más. El río puede crecer.',side:'n',t:0}}
+  if(G.rain){G.rainLeft-=dt;if(G.rainLeft<10&&G.flood<0){G.flood=Math.random()<.5?0:1;G.fx.push({type:'label',x:FORDS[G.flood],y:RY-26,text:'¡El río creció!',t:0,dur:2.2,side:'n'})}
+    if(G.rainLeft<=0){G.rain=0;G.floodT=6}}
+  if(!G.rain&&G.flood>=0){G.floodT-=dt;if(G.floodT<=0)G.flood=-1}
+  G.wetMsgT=Math.max(0,G.wetMsgT-dt);
+}
+function onFlood(u){return G.flood>=0&&Math.abs(u.x-FORDS[G.flood])<FW/2+4&&u.y>RT-10&&u.y<RB+10}
+function wetMisfire(x,y){if(!G.rain||Math.random()>.4)return false;addPart('smoke',x,y,{vx:rnd(-3,3),vy:-5,life:.7,size:3,alpha:.5,grow:4});
+  if(G.wetMsgT<=0){G.wetMsgT=4;G.fx.push({type:'label',x,y:y-10,text:'¡Pólvora mojada!',t:0,dur:1.4,side:'n'})}return true}
+function postasOf(side){return G.postas?G.postas.filter(p=>p.owner===side).length:1}
+
+/* =========================================================
+   MORAL DE LAS TROPAS: si se asustan, se desbandan
+   ========================================================= */
+const ROUT_TIME=3.2;
+function nearLeader(u){return G.units.some(o=>o!==u&&!o.dead&&o.side===u.side&&o.deploy<=0&&(o.d.legend||o.card==='tambor')&&Math.hypot(o.x-u.x,o.y-u.y)<62)}
+function scare(u,amt){
+  if(!u||u.dead||!u.d||u.d.legend||isAir(u)||u.d.look&&u.d.look.cannon||u.rout>0||amt<=0)return;
+  const S=G.side[u.side];if(S.mech==='def'&&S.orderT>0)return;
+  amt*=(u.d.brave||1);if(nearLeader(u))amt*=.5;
+  u.mor=(u.mor==null?100:u.mor)-amt;u.calm=2.5;
+  if(u.mor<=0)startRout(u);
+}
+function startRout(u){u.rout=ROUT_TIME;u.mor=0;u.locked=false;u.target=null;u.stun=0;G.broken[enemyOf(u.side)]++;
+  if(G.t-G.lastRoutLbl>.7){G.lastRoutLbl=G.t;G.fx.push({type:'label',x:u.x,y:u.y-30,text:'¡Desbandada!',t:0,dur:1.5,side:u.side});SFX.rout()}}
+function rally(u){if(u.rout>0||u.mor<100){u.rout=0;u.mor=100;u.calm=0}}
+
 
 /* ---------- despliegue ---------- */
 function zoneMinY(side){const S=G.side[side];return(S.mech==='cav'&&S.orderT>0)?RB+5:345}
@@ -1420,16 +1505,22 @@ function castSpell(side,id,x,y){
       G.fx.push({type:'volley',x0:fx0,y0:fy0,x:x+Math.cos(a)*r,y:y+Math.sin(a)*r*.8,t:-i*.06,dur:.5,side,cx:x,cy:y,per:CARDS.descarga.dmg*sm/14})}
     G.fx.push({type:'ring',x,y,r:CARDS.descarga.radius,t:0,dur:.5,color:'rgba(240,230,210,'});
   }
+  else if(id==='quema'){
+    SFX.whoosh();const dps=CARDS.quema.dmg*sm;
+    const g=(G.grass||[]).find(g=>g.gone<=0&&g.burnT<=0&&Math.hypot((x-g.x)/(g.rx+14),(y-g.y)/(g.ry+12))<1);
+    if(g){g.burnT=6;g.dps=dps}else G.fires.push({x,y,r:CARDS.quema.radius,t:5,dps});
+    G.fx.push({type:'ring',x,y,r:CARDS.quema.radius,t:0,dur:.5,color:'rgba(255,170,80,'});SFX.boom();
+  }
   else if(id==='arenga'){
     SFX.charge();
     G.fx.push({type:'arenga',x,y,r:CARDS.arenga.radius,t:0,dur:6,side});
     for(const u of G.units)if(u.side===side&&!u.dead&&Math.hypot(u.x-x,u.y-y)<CARDS.arenga.radius){
-      u.hp=Math.min(u.maxHp,u.hp+u.maxHp*.3);u.buffT=6;
+      u.hp=Math.min(u.maxHp,u.hp+u.maxHp*.3);u.buffT=6;rally(u);
       for(let i=0;i<3;i++)addPart('heal',u.x+rnd(-4,4),u.y-8,{vy:-14,life:.9,size:rnd(4,7),alpha:.8})}
   }
 }
-function areaDamage(side,x,y,r,dmg,bMul){
-  for(const u of G.units)if(u.side!==side&&!u.dead&&u.deploy<=0&&Math.hypot(u.x-x,u.y-y)<r+u.r)hurt(u,dmg);
+function areaDamage(side,x,y,r,dmg,bMul,fear){
+  for(const u of G.units)if(u.side!==side&&!u.dead&&u.deploy<=0&&Math.hypot(u.x-x,u.y-y)<r+u.r){hurt(u,dmg);if(fear)scare(u,fear);u.revealT=Math.max(u.revealT||0,1)}
   for(const b of G.builds)if(b.side!==side&&!b.dead&&Math.hypot(b.x-x,b.y-y)<r+b.r)hurt(b,dmg*bMul);
 }
 
@@ -1441,7 +1532,7 @@ function hurt(t,amount,src){
     const S=G.side[t.side];
     if(S.mech==='def'&&G.builds.some(b=>b.side===t.side&&b.kind==='fort'&&!b.dead&&Math.hypot(b.x-t.x,b.y-t.y)<95))amount/=1.2;
     t.hp-=amount;t.hitT=.12;
-    if(t.hp<=0)killUnit(t);
+    if(t.hp<=0)killUnit(t);else scare(t,amount/t.maxHp*75);
   }else{
     t.hp-=amount;t.hitT=.12;
     if(t.kind==='cmd'){if(!t.awake)SFX.bell();t.awake=true}
@@ -1453,6 +1544,7 @@ function killUnit(u){
   u.dead=true;
   if(isAir(u)){G.fx.push({type:'fall',x:u.x,y:u.y,alt:ALT,t:0,dur:1.4,side:u.side,P:u.P,ph:u.phase});return}
   for(let i=0;i<4;i++)addPart('dust',u.x+rnd(-4,4),u.y+rnd(-2,2),{vx:rnd(-10,10),vy:rnd(-8,0),life:.7,size:rnd(5,9),alpha:.45});
+  for(const o of G.units)if(o!==u&&!o.dead&&o.side===u.side&&Math.hypot(o.x-u.x,o.y-u.y)<58)scare(o,u.d.big||u.d.legend?40:26);
   G.decals.push({x:u.x,y:u.y,type:'body',side:u.side,t:0,P:u.P,mount:!!u.P.mount,rot:rnd(-1,1)});
   if(G.decals.length>60)G.decals.shift();
   if(u.card==='cabral'){
@@ -1514,11 +1606,12 @@ function edgeDist(u,o){return Math.hypot(o.x-u.x,o.y-u.y)-(o.r||0)}
 function findTarget(u){
   const opp=enemyOf(u.side);let best=null,bd=SIGHT;
   if(!u.d.bOnly){const air=canHitAir(u.d);
-    for(const o of G.units)if(o.side===opp&&!o.dead&&o.deploy<=0&&(!isAir(o)||air)){const d=edgeDist(u,o);if(d<bd){bd=d;best=o}}}
+    for(const o of G.units)if(o.side===opp&&!o.dead&&o.deploy<=0&&!o.hidden&&(!isAir(o)||air)){const d=edgeDist(u,o);if(d<bd){bd=d;best=o}}}
+  if(!u.d.air&&!u.d.bOnly&&G.postas)for(const ps of G.postas)if(ps.owner!==u.side){const d=Math.hypot(ps.x-u.x,ps.y-u.y);if(d<SIGHT*.8&&d<bd){bd=d;best=ps}}
   if(!u.d.groundOnly||true){
     for(const b of G.builds)if(b.side===opp&&!b.dead){const d=edgeDist(u,b);if(d<bd&&!(u.d.groundOnly&&false)){bd=d;best=b}}}
   if(u.d.groundOnly&&best&&!best.d){ // la metralla no le tira a edificios: solo avanza hacia ellos
-    let bu=null,bud=SIGHT*1.2;for(const o of G.units)if(o.side===opp&&!o.dead&&o.deploy<=0&&!isAir(o)){const d=edgeDist(u,o);if(d<bud){bud=d;bu=o}}
+    let bu=null,bud=SIGHT*1.2;for(const o of G.units)if(o.side===opp&&!o.dead&&o.deploy<=0&&!o.hidden&&!isAir(o)){const d=edgeDist(u,o);if(d<bud){bud=d;bu=o}}
     if(bu)return bu;}
   if(best)return best;
   if(u.d.air){let nb=null,nd=1e9;for(const b of G.builds)if(b.side===opp&&!b.dead){const d=edgeDist(u,b);if(d<nd){nd=d;nb=b}}return nb}
@@ -1558,13 +1651,27 @@ function updateUnits(dt){
     const mySide=S[u.side];
     const bandera=mySide.mech==='def'&&mySide.orderT>0;
     if(u.stun>0){if(bandera)u.stun=0;else{u.stun-=dt;u.moving=false;continue}}
+    if(u.mor==null)u.mor=100;
+    if(bandera&&u.rout>0)rally(u);
+    if(u.rout>0){ // huye hacia su lado
+      u.rout-=dt;const home=G.builds.find(b=>b.side===u.side&&b.kind==='cmd')||{x:u.x,y:u.side==='p'?H-20:20};
+      let[px,py]=pathPoint(u,u.x+(home.x-u.x)*.3,home.y);[px,py]=avoidBuildings(u,px,py,null);
+      const dx=px-u.x,dy=py-u.y,dd=Math.hypot(dx,dy)||1,sp=u.d.spd*SPEED*1.15*(onFlood(u)?.45:1);
+      u.x+=dx/dd*sp*dt;u.y+=dy/dd*sp*dt;u.moving=true;u.phase+=dt*sp*.22;if(Math.abs(dy)>.5)u.face=dy>0?1:-1;
+      if(u.rout<=0){u.rout=0;u.mor=55;u.calm=1}
+      continue}
+    u.calm=(u.calm||0)-dt;if(u.calm<=0&&u.mor<100)u.mor=Math.min(100,u.mor+(nearLeader(u)?16:5)*dt);
+    u.fearT=(u.fearT||0)-dt;if(u.fearT<=0){u.fearT=.5; // rodeados o muy heridos: miedo constante
+      let en=0,al=0;for(const o of G.units){if(o.dead||isAir(o)||o.deploy>0)continue;const d=Math.hypot(o.x-u.x,o.y-u.y);if(d<42){if(o.side===u.side)al++;else if(!o.hidden)en++}}
+      let f=0;if(en>al*1.5&&en>=2)f+=4;if(u.hp<u.maxHp*.3)f+=3;if(f)scare(u,f);u.calm=Math.min(u.calm,f?2.5:u.calm)}
     u.retarget-=dt;
     if(u.target&&u.target.dead){u.target=null;u.locked=false}
     if(!u.locked&&(!u.target||u.retarget<=0)){const nt=findTarget(u);if(nt!==u.target){u.target=nt;u.cd=Math.max(u.cd,.35)}u.retarget=.3}
     const t=u.target;if(!t){u.moving=false;continue}
     const reach=Math.hypot(t.x-u.x,t.y-u.y)-t.r-u.r;
-    if(u.d.groundOnly&&!t.d&&reach<=u.d.range){u.moving=false;continue}
-    if(reach<=u.d.range){
+    if(t.isPosta){if(t.owner===u.side){u.target=null;continue}if(Math.hypot(t.x-u.x,t.y-u.y)<12){u.moving=false;continue}}
+    else if(u.d.groundOnly&&!t.d&&reach<=u.d.range){u.moving=false;continue}
+    if(!t.isPosta&&reach<=u.d.range){
       u.moving=false;
       if(Math.abs(t.y-u.y)>2)u.face=t.y>u.y?1:-1;
       if(u.d.noAttack)continue;
@@ -1577,6 +1684,7 @@ function updateUnits(dt){
       let spd=u.d.spd*SPEED;
       if(mySide.mech==='fast'&&u.d.tag==='gaucho')spd*=1.2;
       if(bandera)spd*=1.3;
+      if(onFlood(u))spd*=.45;
       let px=t.x,py=t.y;if(!u.d.air){[px,py]=pathPoint(u,t.x,t.y);[px,py]=avoidBuildings(u,px,py,t)}
       const dx=px-u.x,dy=py-u.y,dd=Math.hypot(dx,dy)||1;
       u.x+=dx/dd*spd*dt;u.y+=dy/dd*spd*dt;u.moving=true;if(u.d.cav)SFX.hoof();u.phase+=dt*spd*.22;
@@ -1603,10 +1711,13 @@ function attack(u,t){
   const S=G.side[u.side];let dmg=u.d.dmg*lvMul(u.lv);
   if(S.mech==='cav'&&u.d.cav)dmg*=1.15;
   if(u.d.antiCav&&t.d&&t.d.cav)dmg*=2;
-  if(u.charge){dmg*=2;u.charge=false;for(let i=0;i<6;i++)addPart('dust',t.x+rnd(-5,5),t.y,{vx:rnd(-20,20),vy:rnd(-10,0),life:.6,size:rnd(4,8),alpha:.5})}
+  if(u.hidden){dmg*=1.5;scare(t,22);u.revealT=1.5;G.fx.push({type:'label',x:u.x,y:u.y-28,text:'¡Emboscada!',t:0,dur:1.4,side:u.side})}
+  u.revealT=Math.max(u.revealT||0,1.2);
+  if(u.charge){scare(t,45);for(const o of G.units)if(o!==t&&!o.dead&&o.side===t.side&&Math.hypot(o.x-t.x,o.y-t.y)<36)scare(o,22);dmg*=2;u.charge=false;for(let i=0;i<6;i++)addPart('dust',t.x+rnd(-5,5),t.y,{vx:rnd(-20,20),vy:rnd(-10,0),life:.6,size:rnd(4,8),alpha:.5})}
   if(u.buffT>0)dmg*=1.35;
   if(u.rage)dmg*=1.5;
   u.atkT=.25;
+  if((u.d.proj==='ball'||u.d.proj==='grape')&&G.rain)u.cd+=u.d.hs*.5;
   if(u.d.proj==='ball'){
     SFX.cannon();
     G.proj.push({type:'ball',x0:u.x,y0:u.y+u.face*12,x1:t.x,y1:t.y-6,t:0,dur:Math.max(.35,Math.hypot(t.x-u.x,t.y-u.y)/BALL_SPEED),dmg,side:u.side,target:t,arc:22});
@@ -1616,10 +1727,10 @@ function attack(u,t){
   }else if(u.d.proj==='grape'){
     SFX.cannon();muzzle(u.x,u.y+u.face*14,u.face,true);
     for(let i=0;i<6;i++)G.fx.push({type:'tracer',x0:u.x,y0:u.y+u.face*12,x1:t.x+rnd(-18,18),y1:t.y-4+rnd(-10,10),t:0,dur:.12});
-    for(const o of G.units)if(o.side!==u.side&&!o.dead&&!isAir(o)&&o.deploy<=0&&Math.hypot(o.x-t.x,o.y-t.y)<u.d.splash+o.r)hurt(o,dmg,u);
+    for(const o of G.units)if(o.side!==u.side&&!o.dead&&!isAir(o)&&o.deploy<=0&&Math.hypot(o.x-t.x,o.y-t.y)<u.d.splash+o.r){hurt(o,dmg,u);scare(o,10)}
     for(let i=0;i<6;i++)addPart('dust',t.x+rnd(-14,14),t.y+rnd(-6,6),{vx:rnd(-12,12),vy:rnd(-8,0),life:.6,size:rnd(4,7),alpha:.55});
   }else if(u.d.ranged){
-    const mx=u.x+3.6,my=u.y-9+u.face*7-(u.P.mount?6:0);muzzle(mx,my,u.face,false);SFX.musket();
+    const mx=u.x+3.6,my=u.y-9+u.face*7-(u.P.mount?6:0);if(wetMisfire(mx,my))return;muzzle(mx,my,u.face,false);SFX.musket();
     G.fx.push({type:'tracer',x0:mx,y0:my,x1:t.x+rnd(-2,2),y1:t.y-(isAir(t)?ALT+4:6)+rnd(-2,2),t:0,dur:.07});
     hurt(t,dmg,u);addPart('dust',t.x+rnd(-3,3),t.y-rnd(0,6),{life:.35,size:3,alpha:.6,grow:6});
   }else{
@@ -1632,11 +1743,12 @@ function buildingShoot(b,dt){
   b.cd-=dt;if(b.cd>0)return;
   const range=b.kind==='bateria'?CARDS.bateria.range:b.range;
   let best=null,bd=range;
-  for(const u of G.units)if(u.side!==b.side&&!u.dead&&u.deploy<=0){const d=Math.hypot(u.x-b.x,u.y-b.y)-u.r-b.r;if(d<bd){bd=d;best=u}}
+  for(const u of G.units)if(u.side!==b.side&&!u.dead&&u.deploy<=0&&!u.hidden){const d=Math.hypot(u.x-b.x,u.y-b.y)-u.r-b.r;if(d<bd){bd=d;best=u}}
   if(!best)return;
   const dmg=b.kind==='bateria'?CARDS.bateria.dmg*lvMul(b.lv):b.dmg;
   b.cd=b.kind==='bateria'?CARDS.bateria.hs:b.hs;b.flash=.15;
   const mx=b.kind==='fort'?b.x+5:b.kind==='bateria'?b.x+rnd(-8,8):b.x+rnd(-18,18),my=b.kind==='fort'?b.y-41:b.kind==='bateria'?b.y-8:b.y-2;
+  if(wetMisfire(mx,my))return;
   muzzle(mx,my,b.side==='p'?-1:1,b.kind==='cmd');SFX.musket();
   G.fx.push({type:'tracer',x0:mx,y0:my,x1:best.x,y1:best.y-(isAir(best)?ALT+4:6),t:0,dur:.07});
   hurt(best,dmg);
@@ -1664,7 +1776,7 @@ function updateProj(dt){
       if(p.type==='ball'){if(p.target&&!p.target.dead)hurt(p.target,p.dmg);
         for(let i=0;i<6;i++)addPart('dust',p.x1+rnd(-6,6),p.y1+rnd(-2,4),{vx:rnd(-16,16),vy:rnd(-14,0),life:.8,size:rnd(5,9),alpha:.6});
         for(let i=0;i<4;i++)addPart('debris',p.x1,p.y1,{vx:rnd(-50,50),vy:rnd(-60,-20),life:.6,size:rnd(1,2),grav:150})}
-      else if(p.type==='barrel'){SFX.boom();areaDamage(p.side,p.x1,p.y1,CARDS.barril.radius,p.dmg||CARDS.barril.dmg,.4);
+      else if(p.type==='barrel'){SFX.boom();areaDamage(p.side,p.x1,p.y1,CARDS.barril.radius,p.dmg||CARDS.barril.dmg,.4,28);
         G.decals.push({x:p.x1,y:p.y1,type:'scorch',r:22});
         for(let i=0;i<22;i++)addPart(i%2?'fire':'dark',p.x1+rnd(-14,14),p.y1+rnd(-10,6),{vx:rnd(-30,30),vy:rnd(-40,-5),life:rnd(.6,1.6),size:rnd(8,16),alpha:.85,grow:16});
         addPart('flash',p.x1,p.y1-4,{life:.15,size:50,alpha:1,grow:30});
@@ -1681,7 +1793,7 @@ function updateFx(dt){
       for(let i=0;i<8;i++)addPart('dust',f.x+rnd(-20,20),f.y+rnd(-10,10),{vx:rnd(-10,10),vy:rnd(-6,0),life:.6,size:rnd(5,9),alpha:.5})}
     if(f.type==='bomb'&&!f.hit&&f.t>=f.dur){f.hit=true;SFX.boom();
       if(f.target&&!f.target.dead)hurt(f.target,f.dmg);
-      for(const o of G.units)if(o.side!==f.side&&!o.dead&&!isAir(o)&&Math.hypot(o.x-f.x,o.y-f.y)<18+o.r)hurt(o,f.dmg*.35);
+      for(const o of G.units)if(o.side!==f.side&&!o.dead&&!isAir(o)&&Math.hypot(o.x-f.x,o.y-f.y)<18+o.r){hurt(o,f.dmg*.35);scare(o,12)}
       addPart('flash',f.x,f.y-4,{life:.12,size:30,alpha:1,grow:20});
       for(let i=0;i<10;i++)addPart(i%2?'fire':'dark',f.x+rnd(-8,8),f.y+rnd(-6,3),{vx:rnd(-20,20),vy:rnd(-30,-5),life:rnd(.5,1.2),size:rnd(6,12),alpha:.8,grow:12})}
     if(f.type==='fall'){if(Math.random()<dt*25){const k=Math.min(1,f.t/f.dur),al=f.alt*(1-k*k);addPart('dark',f.x+k*14+rnd(-3,3),f.y-al-8,{vx:rnd(-4,4),vy:rnd(-10,-3),life:1.2,size:rnd(4,8),alpha:.6,grow:8})}
@@ -1689,7 +1801,7 @@ function updateFx(dt){
         for(let i=0;i<14;i++)addPart(i%3?'dust':'fire',f.x+14+rnd(-10,10),f.y+rnd(-5,4),{vx:rnd(-24,24),vy:rnd(-22,0),life:rnd(.6,1.3),size:rnd(6,12),alpha:.75,grow:10});
         for(let i=0;i<8;i++)addPart('debris',f.x+14,f.y-2,{vx:rnd(-50,50),vy:rnd(-60,-15),life:.8,size:rnd(1,2),grav:150})}}
     if(f.type==='volley'&&f.t>=0&&!f.fired){f.fired=true;muzzle(f.x0,f.y0,f.y>f.y0?1:-1,false)}
-    if(f.type==='volley'&&f.t>=f.dur&&!f.hit){f.hit=true;if(f.per&&G.phase!=='over')areaDamage(f.side,f.cx,f.cy,CARDS.descarga.radius,f.per,.3);addPart('dust',f.x,f.y,{vx:rnd(-8,8),vy:rnd(-8,0),life:.5,size:rnd(3,6),alpha:.6,grow:6})}
+    if(f.type==='volley'&&f.t>=f.dur&&!f.hit){f.hit=true;if(f.per&&G.phase!=='over')areaDamage(f.side,f.cx,f.cy,CARDS.descarga.radius,f.per,.3,2.5);addPart('dust',f.x,f.y,{vx:rnd(-8,8),vy:rnd(-8,0),life:.5,size:rnd(3,6),alpha:.6,grow:6})}
     if(f.type==='arenga'&&Math.random()<dt*10)addPart('heal',f.x+rnd(-f.r,f.r)*.8,f.y+rnd(-f.r,f.r)*.5,{vy:-12,life:1,size:rnd(3,6),alpha:.5})
   }
   G.fx=G.fx.filter(f=>f.t<f.dur+.05);
@@ -1707,7 +1819,7 @@ function updateParts(dt){
 function aiThink(dt){
   const S=G.side.e,A=S.ai;A.think-=dt;if(A.think>0)return;A.think=rnd(.6,1.2)*G.diff.think;
   const hand=S.hand.map((id,i)=>({id,i,d:CARDS[id]})).filter(c=>costOf('e',c.id)<=S.moral+1e-6);
-  const threats=G.units.filter(u=>u.side==='p'&&u.y<RB+6&&u.deploy<=0);
+  const threats=G.units.filter(u=>u.side==='p'&&u.y<RB+6&&u.deploy<=0&&!u.hidden);
   // orden del comandante
   if(!S.orderUsed&&G.time<165){
     const near=threats.length;
@@ -1723,6 +1835,10 @@ function aiThink(dt){
     const sp=spells.find(c=>c.id==='barril')||spells.find(c=>c.id==='descarga')||spells.find(c=>c.id==='boleadoras'&&best.y<220);
     if(sp){playCard('e',sp.i,best.x,best.y);return}
   }
+  const qm=spells.find(c=>c.id==='quema');
+  if(qm&&G.grass){const g=G.grass.find(g=>g.gone<=0&&g.burnT<=0&&g.y<RY&&G.units.filter(u=>u.side==='p'&&!u.dead&&Math.hypot((u.x-g.x)/g.rx,(u.y-g.y)/g.ry)<1).length>=2);if(g){playCard('e',qm.i,g.x,g.y);return}}
+  const routing=G.units.filter(u=>u.side==='e'&&u.rout>0).length;
+  if(spells.find(c=>c.id==='arenga')&&routing>=3){const m=G.units.find(u=>u.side==='e'&&u.rout>0);playCard('e',spells.find(c=>c.id==='arenga').i,m.x,m.y);return}
   if(spells.find(c=>c.id==='arenga')){const mine=G.units.filter(u=>u.side==='e'&&u.y>200);if(mine.length>=4){const m=mine[0];playCard('e',spells.find(c=>c.id==='arenga').i,m.x,m.y);return}}
   const troops=hand.filter(c=>c.d.type!=='spell');
   if(!troops.length)return;
@@ -1736,7 +1852,12 @@ function aiThink(dt){
     if(validPos('e',pick.id,x,y)){playCard('e',pick.i,x,y);return}
     if(validPos('e',pick.id,x,200)){playCard('e',pick.i,x,200);return}
   }
-  // ataque: junta moral y empuja por el carril más débil
+  // postas: recuperar la propia o ir a tomar la del jugador
+  if(G.postas){const mine=G.postas[1],theirs=G.postas[0];
+    const cheap=troops.filter(c=>c.d.type==='troop'&&!c.d.air&&!c.d.bOnly&&c.d.cost<=3).sort((a,b)=>a.d.cost-b.d.cost)[0];
+    if(cheap&&mine.owner==='p'&&validPos('e',cheap.id,180,200)){playCard('e',cheap.i,180,200);return}
+    if(cheap&&mine.owner==='e'&&theirs.owner==='p'&&S.moral>=7&&Math.random()<.35&&validPos('e',cheap.id,180,250)){playCard('e',cheap.i,180,250);return}}
+  // ataque: junta pertrechos y empuja por el carril más débil
   const reserve=G.time<60?1:rnd(1.5,3.5)*G.diff.reserve;
   const exp=troops.sort((a,b)=>b.d.cost-a.d.cost)[0];
   if(S.moral>=Math.min(10,exp.d.cost+reserve)){
@@ -1774,7 +1895,7 @@ function update(dt){
     for(const k of['p','e']){const S=G.side[k];
       if(S.orderT>0){S.orderT-=dt;if(S.orderT<=0){S.orderT=0;if(S.mech==='fast')G.side[enemyOf(k)].regenMul=1;if(k==='p')updateOrderBtn()}}
       const fast=G.phase==='sudden'||G.time<60;
-      S.moral=Math.min(10,S.moral+dt/2.8*(fast?2:1)*S.regenMul*S.baseRegen)}
+      S.moral=Math.min(10,S.moral+dt/3.3*(1+.25*postasOf(k))*(fast?2:1)*S.regenMul*S.baseRegen)}
     aiThink(dt);
     if(G.time<=0){
       if(G.phase==='play'){const a=G.side.p.crowns,b=G.side.e.crowns;
@@ -1782,7 +1903,7 @@ function update(dt){
       else{G.time=0;endGame('draw')}
     }
   }
-  if(G.phase!=='over'){updateUnits(dt);updateBuilds(dt);updateProj(dt)}
+  if(G.phase!=='over'){updateField(dt);updateUnits(dt);updateBuilds(dt);updateProj(dt)}
   else{for(const u of G.units)u.moving=false}
   updateFx(dt);updateParts(dt);
   for(const d of G.decals)if(d.type==='body')d.t+=dt;
@@ -1813,6 +1934,10 @@ function render(){
       ctx.setLineDash([]);
     }
   }
+  // pastizal (base), postas y fuego
+  if(G.grass)for(const g of G.grass){if(g.gone>0&&g.burnT<=0)continue;const gr=ctx.createRadialGradient(g.x,g.y,2,g.x,g.y,g.rx);
+    gr.addColorStop(0,g.burnT>0?'rgba(70,40,18,.55)':'rgba(92,96,40,.55)');gr.addColorStop(1,'rgba(92,96,40,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.ellipse(g.x,g.y,g.rx,g.ry,0,0,TAU);ctx.fill()}
+  if(G.postas)for(const ps of G.postas)drawPosta(ctx,ps,t);
   // calcomanías: quemaduras y caídos
   for(const d of G.decals){
     if(d.type==='scorch'){const g=ctx.createRadialGradient(d.x,d.y,2,d.x,d.y,d.r);g.addColorStop(0,'rgba(20,14,8,.55)');g.addColorStop(1,'rgba(20,14,8,0)');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(d.x,d.y,d.r,d.r*.6,0,0,TAU);ctx.fill()}
@@ -1826,14 +1951,22 @@ function render(){
   for(const b of G.builds)objs.push({y:b.y+(b.kind==='cmd'?14:b.kind==='fort'?10:4),b});
   for(const u of G.units)objs.push({y:isAir(u)?u.y+1000:u.y,u});
   objs.sort((a,b)=>a.y-b.y);
-  for(const o of objs){if(o.b)drawBuilding(ctx,o.b,t);else drawUnit(ctx,o.u,t)}
+  for(const o of objs){if(o.b)drawBuilding(ctx,o.b,t);else{if(o.u.hidden&&o.u.side==='e')continue;drawUnit(ctx,o.u,t)}}
+  if(G.grass)for(const g of G.grass)drawGrassTop(ctx,g,t);
+  if(G.fires)for(const f of G.fires){const gr=ctx.createRadialGradient(f.x,f.y,2,f.x,f.y,f.r);gr.addColorStop(0,'rgba(255,140,40,.35)');gr.addColorStop(1,'rgba(255,90,20,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.ellipse(f.x,f.y,f.r,f.r*.6,0,0,TAU);ctx.fill()}
+  if(G.flood>=0){const fx=FORDS[G.flood];ctx.save();ctx.globalAlpha=.55+.1*Math.sin(t*3);ctx.fillStyle='#4f6c68';ctx.beginPath();ctx.ellipse(fx,RY,22,21,0,0,TAU);ctx.fill();
+    ctx.strokeStyle='rgba(230,240,235,.5)';ctx.lineWidth=.7;for(let i=0;i<5;i++){const yy=RY-14+i*7;ctx.beginPath();ctx.moveTo(fx-14+((t*12+i*5)%10),yy);ctx.quadraticCurveTo(fx-6,yy-1.5,fx+2+((t*12+i*5)%10),yy);ctx.stroke()}ctx.restore()}
   // barras de vida
   for(const b of G.builds){if(b.dead)continue;
     const w=b.main?(b.kind==='cmd'?46:34):24,yy=b.y+(b.kind==='cmd'?-44:b.kind==='fort'?-58:-24);
     hpBar(ctx,b.x-w/2,yy,w,b.main?4:3,b.hp/b.maxHp,b.side,b.hitT>0);
     if(b.kind==='cmd'&&!b.awake&&b.hp===b.maxHp){ctx.fillStyle='rgba(240,230,200,.8)';ctx.font='italic 7px "IM Fell English",Georgia,serif';ctx.textAlign='center';ctx.fillText('en guardia',b.x,yy-3)}
   }
-  for(const u of G.units){if(u.hp<u.maxHp&&u.deploy<=0){const mounted=!!u.P.mount;hpBar(ctx,u.x-8,isAir(u)?u.y-ALT-20*US:u.y-((mounted?34:26)+(u.d.big?3:0))*US,16,2.2,u.hp/u.maxHp,u.side,u.hitT>0)}
+  for(const u of G.units){if(u.hidden&&u.side==='e')continue;
+    if(u.deploy<=0&&!isAir(u)&&u.mor<99){const yy=u.y-((u.P.mount?34:26)+(u.d.big?3:0))*US+3.2;ctx.fillStyle='rgba(10,8,6,.7)';ctx.fillRect(u.x-8.5,yy-.5,17,2.2);
+      ctx.fillStyle=u.rout>0?'#f2ecdc':u.mor<35?'#e8a23a':'#e8d36a';ctx.fillRect(u.x-8,yy,16*clamp(u.mor/100,0,1),1.2)}
+    if(u.rout>0)drawRoutFlag(ctx,u,t);
+    if(u.hp<u.maxHp&&u.deploy<=0){const mounted=!!u.P.mount;hpBar(ctx,u.x-8,isAir(u)?u.y-ALT-20*US:u.y-((mounted?34:26)+(u.d.big?3:0))*US,16,2.2,u.hp/u.maxHp,u.side,u.hitT>0)}
     if(u.stun>0){ctx.strokeStyle='rgba(240,220,150,.9)';ctx.lineWidth=.8;for(let i=0;i<3;i++){const a=t*6+i*TAU/3;ctx.beginPath();ctx.arc(u.x+Math.cos(a)*6,u.y-30+Math.sin(a)*1.8,1,0,TAU);ctx.stroke()}}}
   // proyectiles
   for(const p of G.proj){const k2=p.t/p.dur,x=p.x0+(p.x1-p.x0)*k2,yb=p.y0+(p.y1-p.y0)*k2,h=Math.sin(Math.PI*k2)*p.arc;
@@ -1862,6 +1995,9 @@ function render(){
     hover=hv;
     ctx.restore();
   }
+  // lluvia
+  if(G.rain){ctx.save();ctx.fillStyle='rgba(30,40,50,.18)';ctx.fillRect(0,0,W,H);ctx.strokeStyle='rgba(210,225,235,.45)';ctx.lineWidth=.6;ctx.beginPath();
+    for(let i=0;i<140;i++){const x=(i*37.7+t*40*G.wind)%(W+40)-20,y=(i*91.3+t*420)%(H+40)-20;ctx.moveTo(x,y);ctx.lineTo(x-2*G.wind,y+9)}ctx.stroke();ctx.restore()}
   // estandarte de orden
   if(G.banner){const b=G.banner,end=b.sub?3.8:2.2,a=Math.min(1,b.t*4)*Math.min(1,(end-b.t)*3);ctx.save();ctx.globalAlpha=Math.max(0,a);
     ctx.textAlign='center';let lines=[];
@@ -1871,6 +2007,29 @@ function render(){
     ctx.fillStyle=b.side==='p'?'#cfe2f5':b.side==='e'?'#f2b3a3':'#f1e3c0';ctx.font='22px "IM Fell English SC",Georgia,serif';ctx.fillText(b.text,W/2,RY+3);
     ctx.font='italic 13px "IM Fell English",Georgia,serif';ctx.fillStyle='#f0e4c8';lines.forEach((l,i)=>ctx.fillText(l,W/2,RY+22+i*16));ctx.restore()}
 }
+function drawGrassTop(c,g,t){if(g.gone>0&&g.burnT<=0)return;const burn=g.burnT>0;
+  const cols=burn?['#3a2412','#6a3a14','#2a1a0e']:['#8a8a3c','#6d7a34','#b0a35a'];
+  for(let ci=0;ci<3;ci++){c.strokeStyle=cols[ci];c.lineWidth=.7;c.beginPath();
+    for(const b of g.blades){if(b.c!==ci)continue;const sw=Math.sin(t*1.6+b.ph)*.6+(G.wind||0)*.25,l=burn?b.l*.5:b.l;c.moveTo(b.x,b.y);c.quadraticCurveTo(b.x+(b.lean+sw)*l*.4,b.y-l*.6,b.x+(b.lean+sw)*l,b.y-l)}
+    c.stroke()}}
+function drawPosta(c,ps,t){const{x,y}=ps;c.save();
+  c.fillStyle='rgba(18,14,6,.3)';c.beginPath();c.ellipse(x+3,y+3,14,5,0,0,TAU);c.fill();
+  // corral
+  c.strokeStyle='#5a3d22';c.lineWidth=.8;c.beginPath();c.ellipse(x,y+2,15,6,0,0,TAU);c.stroke();
+  for(let i=0;i<10;i++){const a=i/10*TAU;c.fillStyle='#4a321c';c.fillRect(x+Math.cos(a)*15-.5,y+2+Math.sin(a)*6-3,1,3)}
+  // rancho de adobe
+  c.fillStyle='#c9b48a';c.fillRect(x-6,y-6,12,7);c.fillStyle='#8f7a45';c.beginPath();c.moveTo(x-8,y-6);c.lineTo(x,y-12);c.lineTo(x+8,y-6);c.closePath();c.fill();
+  c.fillStyle='#3a2a18';c.fillRect(x-1.4,y-3.5,2.8,4.5);
+  // bandera del dueño
+  c.strokeStyle='#2a1d10';c.lineWidth=.7;c.beginPath();c.moveTo(x+7,y-6);c.lineTo(x+7,y-19);c.stroke();
+  const col=ps.owner==='p'?['#7fb2e5','#f3efe3','#7fb2e5']:G.faction==='uk'?['#26386e','#c4252a','#26386e']:G.faction==='bra'?['#1f7a3a','#f2c230','#1f7a3a']:['#c7372b','#e8c45a','#c7372b'];
+  for(let i=0;i<3;i++){c.fillStyle=col[i];const wv=Math.sin(t*5+i)*.6;c.fillRect(x+7,y-19+i*1.7+wv*.3,7,1.8)}
+  // progreso de toma
+  if(ps.prog>0){c.strokeStyle=ps.cap==='p'?'#9cc7ef':'#f2a08f';c.lineWidth=2;c.beginPath();c.arc(x,y-2,19,-Math.PI/2,-Math.PI/2+TAU*ps.prog);c.stroke()}
+  c.fillStyle='rgba(240,230,200,.85)';c.font='italic 6.5px "IM Fell English",Georgia,serif';c.textAlign='center';c.fillText('Posta',x,y+13);
+  c.restore()}
+function drawRoutFlag(c,u,t){const x=u.x+5,y=u.y-((u.P.mount?34:26))*US;c.save();c.strokeStyle='#3a2716';c.lineWidth=.7;c.beginPath();c.moveTo(x,y+8);c.lineTo(x,y-2);c.stroke();
+  c.fillStyle='#f4f1e6';c.beginPath();c.moveTo(x,y-2);c.lineTo(x+6,y-1+Math.sin(t*10)*.6);c.lineTo(x,y+2);c.closePath();c.fill();c.restore()}
 function hpBar(c,x,y,w,h,v,side,hit){c.fillStyle='rgba(10,8,6,.75)';c.fillRect(x-.5,y-.5,w+1,h+1);
   c.fillStyle=hit?'#fff':side==='p'?'#80b4e8':'#d9654c';c.fillRect(x,y,w*clamp(v,0,1),h)}
 function drawBalloon(c,x,y,P,ph,deflate,burning){
@@ -1903,7 +2062,7 @@ function drawUnit(c,u,t){
     if(u.hitT>0){c.globalAlpha=.35;c.fillStyle='#fff';c.beginPath();c.ellipse(0,-1.5,8,10,0,0,TAU);c.fill()}
     c.restore();return}
   c.save();
-  const alpha=u.deploy>0?clamp(1-u.deploy/.8,0,1)*.8+.2:1;c.globalAlpha=alpha;
+  const alpha=(u.deploy>0?clamp(1-u.deploy/.8,0,1)*.8+.2:1)*(u.hidden?.5:1);c.globalAlpha=alpha;
   c.translate(u.x,u.y);c.scale(US,US);c.translate(-u.x,-u.y);
   const mounted=!!u.P.mount,k=u.d.big?1.22:u.d.legend?1.08:1;
   // sombra
@@ -2004,6 +2163,9 @@ function cardArt(id,w,h){
       drawFigure(g,cx-iw*.2,iy+ih*.66,ih/32,P,{facing:1});drawFigure(g,cx+iw*.18,iy+ih*.64,ih/32,lookFor(CARDS.tiradores,'p',.7),{facing:1,atk:1});
       g.drawImage(SPR.smoke,cx+iw*.22-9*u,iy+ih*.42-9*u,18*u,18*u);
       const k=iw/44;g.save();g.scale(k,k);drawTrinchera(g,{x:cx/k,y:(iy+ih*.8)/k});g.restore()}
+    else if(id==='quema'){for(let i=0;i<70;i++){const bx=ix+R()*iw,by=iy+ih*.55+R()*ih*.42,l=(6+R()*10)*u;g.strokeStyle=R()<.5?'#8a7a34':'#5a4a1e';g.lineWidth=1*u;g.beginPath();g.moveTo(bx,by);g.lineTo(bx+(R()-.5)*4*u,by-l);g.stroke()}
+      for(let i=0;i<9;i++){const z=(14+R()*22)*u;g.globalAlpha=.9;g.drawImage(SPR.fire,ix+iw*.15+R()*iw*.7-z/2,iy+ih*.45+R()*ih*.35-z/2,z,z)}
+      for(let i=0;i<6;i++){const z=(18+R()*20)*u;g.globalAlpha=.55;g.drawImage(SPR.dark,ix+iw*.2+R()*iw*.6-z/2,iy+ih*.1+R()*ih*.35-z/2,z,z)}g.globalAlpha=1}
     else if(id==='bateria'){const k=iw/40;g.save();g.scale(k,k);drawBateria(g,{x:cx/k,y:(iy+ih*.8)/k,side:'p',flash:0},0);g.restore()}
     else if(id==='pulperia'){const k=ih/28;g.save();g.scale(k,k);drawPulperia(g,{x:cx/k,y:(iy+ih*.85)/k},0);g.restore()}
   }
@@ -2051,7 +2213,7 @@ function renderHand(){
   const nid=S.cycle[0];nx.innerHTML='<span class="tag">Sigue</span>';nx.appendChild(copyCanvas(art(nid)));
   handEl.appendChild(nx);
   S.hand.forEach((id,i)=>{const d=CARDS[id];
-    const b=document.createElement('button');b.className='card';b.id='card'+i;b.dataset.i=i;b.setAttribute('aria-label',d.name+', '+d.cost+' de moral. '+d.desc);
+    const b=document.createElement('button');b.className='card';b.id='card'+i;b.dataset.i=i;b.setAttribute('aria-label',d.name+', '+d.cost+' de pertrechos. '+d.desc);
     b.appendChild(copyCanvas(art(id)));
     b.insertAdjacentHTML('beforeend',`<span class="cost">${costOf('p',id)}</span>${wcBadge(d)}${lvBadge(id)}${statLine(id)}<span class="nm">${d.short||d.name}</span>`);
     if(selected===i)b.classList.add('sel');
@@ -2083,6 +2245,7 @@ function updateHud(dt){
   const S=G.side.p;
   document.getElementById('moralFill').style.width=(S.moral*10)+'%';
   document.getElementById('moralNum').textContent=Math.floor(S.moral);
+  const np=postasOf('p');document.getElementById('moralLab').textContent=np===2?'Pertrechos · 2 postas':np===1?'Pertrechos · 1 posta':'Pertrechos · sin postas';
   const tm=Math.max(0,Math.ceil(G.time)),cl=document.getElementById('clock');
   cl.textContent=(G.phase==='sudden'?'+':'')+Math.floor(tm/60)+':'+String(tm%60).padStart(2,'0');
   cl.classList.toggle('hot',G.phase==='sudden'||G.time<60);
@@ -2100,7 +2263,7 @@ document.addEventListener('pointerup',e=>{
   const p=toWorld(e);
   if(selected!==null&&p.inside){
     const cp=clampDeploy('p',G.side.p.hand[selected],p.x,p.y);const ok=playCard('p',selected,cp.x,cp.y);
-    if(!ok){const d=CARDS[G.side.p.hand[selected]];document.getElementById('hint').textContent=G.side.p.moral<d.cost?'Te falta moral para '+d.name+'.':'No podés desplegar ahí. Usá tu mitad del campo.'}
+    if(!ok){const d=CARDS[G.side.p.hand[selected]];document.getElementById('hint').textContent=G.side.p.moral<d.cost?'Te faltan pertrechos para '+d.name+'.':'No podés desplegar ahí. Usá tu mitad del campo.'}
     else hint();
   }
   dragFromCard=false;
@@ -2194,7 +2357,7 @@ function progBar(id){const u=nextUp(id),L=cardLv(id);if(!u)return'<span class="p
 function wcBadge(d){return d.bOnly?'<span class="wc">Solo estructuras</span>':''}
 function lvBadge(id){return`<span class="lvl" title="Nivel">${cardLv(id)}</span>`}
 function cardTile(id,cls){
-  const d=CARDS[id],b=document.createElement('button');b.className='ccard'+(cls?' '+cls:'');b.setAttribute('aria-label',d.name+', '+d.cost+' de moral');
+  const d=CARDS[id],b=document.createElement('button');b.className='ccard'+(cls?' '+cls:'');b.setAttribute('aria-label',d.name+', '+d.cost+' de pertrechos');
   b.appendChild(copyCanvas(art(id)));b.insertAdjacentHTML('beforeend',`<span class="cost">${d.cost}</span><span class="rar r-${d.rar}">${d.rar}</span>${wcBadge(d)}${cls&&cls.includes('locked')?'':lvBadge(id)}${statLine(id)}<span class="nm">${d.short||d.name}</span>`+(cls&&cls.includes('locked')?`<span class="lock">Bloqueada<small>Ganá ${unlockLevel(id).name}</small></span>`:progBar(id)));return b;
 }
 function renderDeck(anim){
@@ -2209,7 +2372,7 @@ function renderDeck(anim){
         if(swapId){deck[i]=swapId;DECKS[MAIN]=deck;saveDecks();swapId=null;SFX.pop();renderDeck({add:i})}else openCard(id)});grid.appendChild(b)}
     else{const e=document.createElement('div');e.className='slot';e.textContent='Vacío';grid.appendChild(e)}}
   const avg=deck.length?deck.reduce((a,k)=>a+CARDS[k].cost,0)/deck.length:0;
-  document.getElementById('deckMeta').innerHTML=`<span><b>${deck.length}/8</b> cartas</span><span class="avg">Promedio de moral <b>${avg.toFixed(1).replace('.',',')}</b></span>`;
+  document.getElementById('deckMeta').innerHTML=`<span><b>${deck.length}/8</b> cartas</span><span class="avg">Costo promedio <b>${avg.toFixed(1).replace('.',',')}</b></span>`;
   const sb=document.getElementById('swapBar');sb.hidden=!swapId;if(swapId){sb.querySelector('.swapcard').innerHTML='';sb.querySelector('.swapcard').appendChild(cardTile(swapId,''))}
   const w=document.getElementById('deckWarn');
   if(swapId){w.hidden=true}
@@ -2237,7 +2400,7 @@ function openCard(id){
   modalId=id;const d=CARDS[id],deck=editDeck(deckCmd),inDeck=deck.includes(id);
   const a=document.getElementById('mArt');a.innerHTML='';a.appendChild(copyCanvas(art(id,180)));
   document.getElementById('mName').textContent=d.name;
-  document.getElementById('mMeta').textContent=`${TYPE_LABEL[d.type]} · ${d.rar} · ${d.cost} de moral`+(d.bOnly?' · Solo estructuras':'')+(d.air?' · Vuela':'');
+  document.getElementById('mMeta').textContent=`${TYPE_LABEL[d.type]} · ${d.rar} · ${d.cost} de pertrechos`+(d.bOnly?' · Solo estructuras':'')+(d.air?' · Vuela':'');
   document.getElementById('mDesc').textContent=d.desc;
   const lv=cardLv(id),up=nextUp(id);
   document.getElementById('mStats').innerHTML=cardStats(d,lv).map(x=>`<span>${x}</span>`).join('');
@@ -2295,7 +2458,7 @@ function renderFree(){
     b.insertAdjacentHTML('beforeend',`<span class="n">${C.short}</span><span class="s">${C.pas}</span>`);
     b.addEventListener('click',()=>{SFX.click();playerCmd=id;renderFree()});list.appendChild(b)}
   const C=COMMANDERS[playerCmd];
-  document.getElementById('cmdDetail').innerHTML=`<b>${C.name}</b><br>Pasiva: ${C.pas}<br>Orden, <b>${C.ord}</b>: ${C.ordDesc}<div class="deck">Tu mazo (promedio de moral ${avgCost(deckFor(playerCmd))}): ${deckFor(playerCmd).map(k=>CARDS[k].name).join(' · ')}</div>`;
+  document.getElementById('cmdDetail').innerHTML=`<b>${C.name}</b><br>Pasiva: ${C.pas}<br>Orden, <b>${C.ord}</b>: ${C.ordDesc}<div class="deck">Tu mazo (costo promedio ${avgCost(deckFor(playerCmd))}): ${deckFor(playerCmd).map(k=>CARDS[k].name).join(' · ')}</div>`;
 }
 function laurels(n){let h='<span class="laurels">';for(let i=1;i<=3;i++)h+=`<i class="${n>=i?'on':''}"></i>`;return h+'</span>'}
 function renderRoad(){
@@ -2316,7 +2479,7 @@ function openBrief(i){
   document.getElementById('bName').textContent=L.name;
   document.getElementById('bPlace').textContent=L.place;
   document.getElementById('bText').textContent=L.brief;
-  document.getElementById('bMod').textContent='Tu mazo: promedio de moral '+avgCost(deckFor(L.pCmd))+' · '+L.mod+(L.reward.length?' · Premio: '+L.reward.map(k=>CARDS[k].name).join(' y '):'');
+  document.getElementById('bMod').textContent='Tu mazo: costo promedio '+avgCost(deckFor(L.pCmd))+' · '+L.mod+(L.reward.length?' · Premio: '+L.reward.map(k=>CARDS[k].name).join(' y '):'');
   const vs=document.getElementById('bVs');vs.innerHTML='';
   [[P,L.pCmd,'p','Tu comandante'],[E,L.eCmd,'e','Enemigo']].forEach(([C,id,sd,lbl])=>{
     const d=document.createElement('div');d.className='side '+sd;d.appendChild(commanderArt(id,120,120));
@@ -2375,6 +2538,7 @@ function showEnd(){
       else{sub+=' · ¡Campaña completa!';again.textContent='Repetir'}}
     else again.textContent='Reintentar';
   }else{menuB.textContent='Menú';again.textContent='Revancha'}
+  if(G.broken)sub+=` · Tropas enemigas quebradas: ${G.broken.p}`;
   document.getElementById('resSub').textContent=sub;
   endEl.hidden=false;
 }
