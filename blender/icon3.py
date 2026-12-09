@@ -43,8 +43,14 @@ def fleer():
     for (x, zz) in ((0.45, z + 0.18), (-0.47, z + 0.28)):
         sphere((x, -0.12, zz), (0.055, 0.055, 0.09), mat('#9fe0ff', 0.1), r, seg=10)
     # bandera blanca en alto, en la mano libre
-    fl = empty('flag', (-0.66, 0.0, 1.05), r); fl.rotation_euler = (0, R(-6), R(140)); white_flag(fl)
-    r.location = (0.95, -0.9, 0); r.rotation_euler = (R(14), 0, R(40))
+    fl = empty('flag', (-0.66, 0.0, 1.45), r); fl.rotation_euler = (0, R(-6), R(100)); white_flag(fl)
+    neck = empty('neck', (0, 0, 1.40), r)
+    for o in list(r.children):
+        if o is neck or o.type == 'EMPTY' and o.name.startswith(('pv', 'leg', 'flag')): continue
+        if o.location.z > 1.39:
+            mw = o.matrix_world.copy(); o.parent = neck; o.location = (o.location.x, o.location.y, o.location.z - 1.40)
+    neck.rotation_euler = (0, 0, R(-95))
+    r.location = (1.0, 0.1, 0); r.rotation_euler = (R(16), 0, R(80)); r.scale = (1.12, 1.12, 1.12)
     return r
 
 def chaser(k, pos, pose, yaw, mounted=False):
@@ -72,7 +78,7 @@ def world(sc):
     for (x, y, z, k) in ((-7, 30, 9, 1.8), (5, 34, 11, 2.2), (14, 30, 8, 1.6)):
         for j in range(4): sphere((x + j * k * 0.7, y, z + (0.4 if j in (1, 2) else 0)), (k, k * 0.8, k * 0.75), mat('#ffffff', 0.9), seg=16)
     for i in range(4):
-        sphere((0.55 - i * 0.28, -0.1 + rr.uniform(-0.2, 0.2), 0.14 + i * 0.02), (0.15 + i * 0.03,) * 3, mat('#ead9b6', 0.95), seg=10)
+        sphere((0.75 - i * 0.28, 0.35 + rr.uniform(-0.2, 0.2), 0.14 + i * 0.02), (0.15 + i * 0.03,) * 3, mat('#ead9b6', 0.95), seg=10)
     f = empty('f', (-6.5, 9, 0)); before = set(bpy.data.objects); fort('p', 0)
     for o in set(bpy.data.objects) - before:
         if o.parent is None and o.type in ('MESH', 'EMPTY') and o.name != 'f': o.parent = f
@@ -82,9 +88,9 @@ def build(res, wide):
     sc = reset_scene(res, 24 if res < 1000 else 64); outline(sc, 1.25 * res / 512 / (1.5 if wide else 1))
     world(sc)
     fleer()
-    chaser('patricios', (-1.0, 0.45, 0), {'walk': 1.0, 'atk': 2}, 72)
-    chaser('patricios', (-1.9, 1.6, 0), {'walk': -1.0, 'atk': 2}, 76)
-    chaser('granaderos', (-3.6, 1.2, 0), {'walk': 1.0, 'atk': 3}, 70, mounted=True)
+    chaser('patricios', (-0.9, 0.55, 0), {'walk': 1.0, 'atk': 2}, 84)
+    chaser('patricios', (-1.8, 1.25, 0), {'walk': -1.0, 'atk': 2}, 84)
+    chaser('granaderos', (-3.5, 0.9, 0), {'walk': 1.0, 'atk': 3}, 84, mounted=True)
     cam = bpy.data.cameras.new('cam'); cam.lens = 40 / (1.5 if wide else 1)
     o = bpy.data.objects.new('cam', cam); sc.collection.objects.link(o); sc.camera = o
     o.location = (-0.1, -7.6, 2.6); look(o, (-0.35, 0.6, 1.35))

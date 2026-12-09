@@ -127,6 +127,12 @@ def weapon(hand, P, side, kind=None):
             px, pz = 0.3 * math.cos(ang), 0.5 + 0.3 * math.sin(ang)
             sphere((px, -0.05, pz), (0.12, 0.12, 0.12), mat('#8a6a4a', 0.7), hand, seg=10)
             cyl((px / 2, -0.05, (pz + 0.1) / 2), 0.015, math.hypot(px, pz - 0.1), mat('#d8c08a', 0.8), rot=(0, math.atan2(px, pz - 0.1), 0), parent=hand, verts=5)
+    elif kind == 'whiteflag':
+        cyl((0, -0.03, 0.75), 0.04, 1.9, wood, parent=hand, verts=10)
+        sphere((0, -0.03, 1.72), (0.07, 0.07, 0.07), mat('#d9b44a', 0.3, 0.7), hand, seg=10)
+        white = mat('#f7f5ef', 0.7)
+        for i in range(4):
+            box((0.12 + i * 0.22, -0.03 + 0.07 * math.sin(i * 2.1), 1.40 - 0.03 * i), (0.24, 0.035, 0.62 - 0.04 * i), white, rot=(0, 0, R(-28 * math.cos(i * 2.1))), parent=hand, bevel=0.012)
     elif kind == 'drum':
         cyl((0, -0.05, 0.12), 0.035, 0.42, wood, rot=(R(30), 0, 0), parent=hand, verts=8)
         sphere((0, -0.16, 0.32), (0.06, 0.06, 0.06), mat('#efe6cf', 0.6), hand, seg=8)
@@ -212,6 +218,12 @@ def soldier(P, side, pose=None, root=None, seated=False):
             ra.rotation_euler = (R(-80), R(8), 0); arms[-1].rotation_euler = (R(-75), R(-35), 0); hand.rotation_euler = (R(175), 0, 0)
         else:
             ra.rotation_euler = (R(-160), R(10), 0); hand.rotation_euler = (R(200), 0, 0)
+    elif atk == 4:
+        arms[-1].rotation_euler = (R(-12), R(148), 0)
+        ra.rotation_euler = (R(-50), R(-40), 0)
+    elif atk == 3:
+        ra.rotation_euler = (R(-12), R(-148), 0); hand.rotation_euler = (R(172), R(0), 0)
+        arms[-1].rotation_euler = (R(-35), R(25), 0)
     elif atk == 2:
         if gun:
             ra.rotation_euler = (R(-84), R(8), 0); arms[-1].rotation_euler = (R(-79), R(-35), 0); hand.rotation_euler = (R(178), 0, 0)
