@@ -1,0 +1,1530 @@
+{
+ "troops": {
+  "chasqui": {
+   "look": {
+    "mount": "#a07a4a",
+    "poncho": [
+     "#c99a3a",
+     "#8a7a4a"
+    ],
+    "hat": "kerchief",
+    "hatC": [
+     "#e8dcc0",
+     "#b33a2a"
+    ],
+    "weapon": "knife"
+   },
+   "count": 1,
+   "big": false,
+   "legend": false,
+   "cav": true,
+   "p": {
+    "hat": "kerchief",
+    "weapon": "knife",
+    "skin": "#b5835e",
+    "pants": "#e4dccb",
+    "boots": "#1e1712",
+    "belt": null,
+    "coat": "rgb(151,116,44)",
+    "trim": "#b5332a",
+    "plume": "#c63b2e",
+    "pennant": [
+     "#86b8e8",
+     "#f4f1e6"
+    ],
+    "poncho": "#c99a3a",
+    "mount": "#a07a4a",
+    "side": "p",
+    "band": null,
+    "hatC": "#e8dcc0"
+   },
+   "e": {
+    "hat": "kerchief",
+    "weapon": "knife",
+    "skin": "#b5835e",
+    "pants": "#e4dccb",
+    "boots": "#1e1712",
+    "belt": null,
+    "coat": "rgb(104,92,56)",
+    "trim": "#e5d6a2",
+    "plume": "#e8dfc6",
+    "pennant": [
+     "#c7372b",
+     "#e8c45a"
+    ],
+    "poncho": "#8a7a4a",
+    "mount": "#a07a4a",
+    "side": "e",
+    "band": "#e5d6a2",
+    "hatC": "#b33a2a"
+   }
+  },
+  "milicianos": {
+   "look": {
+    "civil": true,
+    "shirt": "#e2dac6",
+    "pants": "#3d3428",
+    "hat": "gaucho",
+    "hatC": "#6b5236",
+    "weapon": "pike"
+   },
+   "count": 3,
+   "big": false,
+   "legend": false,
+   "cav": false,
+   "p": {
+    "hat": "gaucho",
+    "weapon": "pike",
+    "skin": "#b5835e",
+    "pants": "#3d3428",
+    "boots": "#1e1712",
+    "belt": "#86b8e8",
+    "coat": "#e2dac6",
+    "trim": "#b5332a",
+    "plume": "#c63b2e",
+    "pennant": [
+     "#86b8e8",
+     "#f4f1e6"
+    ],
+    "poncho": null,
+    "mount": null,
+    "side": "p",
+    "hatC": "#6b5236"
+   },
+   "e": {
+    "hat": "gaucho",
+    "weapon": "pike",
+    "skin": "#b5835e",
+    "pants": "#3d3428",
+    "boots": "#1e1712",
+    "belt": "#c7372b",
+    "coat": "#e2dac6",
+    "trim": "#e5d6a2",
+    "plume": "#e8dfc6",
+    "pennant": [
+     "#c7372b",
+     "#e8c45a"
+    ],
+    "poncho": null,
+    "mount": null,
+    "side": "e",
+    "hatC": "#6b5236"
+   }
+  },
+  "tiradores": {
+   "look": {
+    "uniform": true,
+    "hat": "shako",
+    "weapon": "musket",
+    "coat": [
+     "#2f4a2c",
+     "#5a5a32"
+    ],
+    "trimC": [
+     "#e2c35a",
+     "#c7372b"
+    ],
+    "plumeC": [
+     "#3f7a3a",
+     "#e8dfc6"
+    ],
+    "pantsC": "#d8d0bc"
+   },
+   "count": 2,
+   "big": false,
+   "legend": false,
+   "cav": false,
+   "p": {
+    "hat": "shako",
+    "weapon": "musket",
+    "skin": "#b5835e",
+    "pants": "#d8d0bc",
+    "boots": "#1e1712",
+    "belt": "#ece6d4",
+    "coat": "#2f4a2c",
+    "trim": "#e2c35a",
+    "plume": "#3f7a3a",
+    "pennant": [
+     "#86b8e8",
+     "#f4f1e6"
+    ],
+    "poncho": null,
+    "mount": null,
+    "side": "p"
+   },
+   "e": {
+    "hat": "shako",
+    "weapon": "musket",
+    "skin": "#b5835e",
+    "pants": "#d8d0bc",
+    "boots": "#1e1712",
+    "belt": "#f0e9d7",
+    "coat": "#5a5a32",
+    "trim": "#c7372b",
+    "plume": "#e8dfc6",
+    "pennant": [
+     "#c7372b",
+     "#e8c45a"
+    ],
+    "poncho": null,
+    "mount": null,
+    "side": "e"
+   }
+  },
+  "lanceros": {
+   "look": {
+    "poncho": [
+     "#6b3a22",
+     "#3d3a33"
+    ],
+    "hat": "gaucho",
+    "hatC": "#3a2a1a",
+    "weapon": "lance",
+    "sash": [
+     "#86b8e8",
+     "#c7372b"
+    ]
+   },
+   "count": 3,
+   "big": false,
+   "legend": false,
+   "cav": false,
+   "p": {
+    "hat": "gaucho",
+    "weapon": "lance",
+    "skin": "#b5835e",
+    "pants": "#e4dccb",
+    "boots": "#1e1712",
+    "belt": null,
+    "coat": "rgb(80,44,26)",
+    "trim": "#b5332a",
+    "plume": "#c63b2e",
+    "pennant": [
+     "#86b8e8",
+     "#f4f1e6"
+    ],
+    "poncho": "#6b3a22",
+    "mount": null,
+    "side": "p",
+    "band": null,
+    "sash": "#86b8e8",
+    "hatC": "#3a2a1a"
+   },
+   "e": {
+    "hat": "gaucho",
+    "weapon": "lance",
+    "skin": "#b5835e",
+    "pants": "#e4dccb",
+    "boots": "#1e1712",
+    "belt": null,
+    "coat": "rgb(46,44,38)",
+    "trim": "#e5d6a2",
+    "plume": "#e8dfc6",
+    "pennant": [
+     "#c7372b",
+     "#e8c45a"
+    ],
+    "poncho": "#3d3a33",
+    "mount": null,
+    "side": "e",
+    "band": "#e5d6a2",
+    "sash": "#c7372b",
+    "hatC": "#3a2a1a"
+   }
+  },
+  "boleadores": {
+   "look": {
+    "poncho": [
+     "#8a4f2a",
+     "#5a4a3a"
+    ],
+    "hat": "gaucho",
+    "hatC": "#4a3a2a",
+    "weapon": "knife",
+    "sash": [
+     "#c7372b",
+     "#e8dcc0"
+    ]
+   },
+   "count": 2,
+   "big": false,
+   "legend": false,
+   "cav": false,
+   "p": {
+    "hat": "gaucho",
+    "weapon": "knife",
+    "skin": "#b5835e",
+    "pants": "#e4dccb",
+    "boots": "#1e1712",
+    "belt": null,
+    "coat": "rgb(104,59,32)",
+    "trim": "#b5332a",
+    "plume": "#c63b2e",
+    "pennant": [
+     "#86b8e8",
+     "#f4f1e6"
+    ],
+    "poncho": "#8a4f2a",
+    "mount": null,
+    "side": "p",
+    "band": null,
+    "sash": "#c7372b",
+    "hatC": "#4a3a2a"
+   },
+   "e": {
+    "hat": "gaucho",
+    "weapon": "knife",
+    "skin": "#b5835e",
+    "pants": "#e4dccb",
+    "boots": "#1e1712",
+    "belt": null,
+    "coat": "rgb(68,56,44)",
+    "trim": "#e5d6a2",
+    "plume": "#e8dfc6",
+    "pennant": [
+     "#c7372b",
+     "#e8c45a"
+    ],
+    "poncho": "#5a4a3a",
+    "mount": null,
+    "side": "e",
+    "band": "#e5d6a2",
+    "sash": "#e8dcc0",
+    "hatC": "#4a3a2a"
+   }
+  },
+  "patricios": {
+   "look": {
+    "uniform": true,
+    "hat": "tallshako",
+    "weapon": "bayonet",
+    "coat": [
+     "#16224a",
+     "#7a1f18"
+    ],
+    "trimC": [
+     "#c23a2c",
+     "#f0e6c8"
+    ],
+    "plumeC": [
+     "#f2efe6",
+     "#1a1a1a"
+    ]
+   },
+   "count": 1,
+   "big": true,
+   "legend": false,
+   "cav": false,
+   "p": {
+    "hat": "tallshako",
+    "weapon": "bayonet",
+    "skin": "#b5835e",
+    "pants": "#e3ddcc",
+    "boots": "#1e1712",
+    "belt": "#ece6d4",
+    "coat": "#16224a",
+    "trim": "#c23a2c",
+    "plume": "#f2efe6",
+    "pennant": [
+     "#86b8e8",
+     "#f4f1e6"
+    ],
+    "poncho": null,
+    "mount": null,
+    "side": "p"
+   },
+   "e": {
+    "hat": "tallshako",
+    "weapon": "bayonet",
+    "skin": "#b5835e",
+    "pants": "#e3ddcc",
+    "boots": "#1e1712",
+    "belt": "#f0e9d7",
+    "coat": "#7a1f18",
+    "trim": "#f0e6c8",
+    "plume": "#1a1a1a",
+    "pennant": [
+     "#c7372b",
+     "#e8c45a"
+    ],
+    "poncho": null,
+    "mount": null,
+    "side": "e"
+   }
+  },
+  "baqueano": {
+   "look": {
+    "poncho": [
+     "#5f6b3a",
+     "#6b5a3a"
+    ],
+    "hat": "gaucho",
+    "hatC": "#7a6a4a",
+    "weapon": "knife"
+   },
+   "count": 1,
+   "big": false,
+   "legend": false,
+   "cav": false,
+   "p": {
+    "hat": "gaucho",
+    "weapon": "knife",
+    "skin": "#b5835e",
+    "pants": "#e4dccb",
+    "boots": "#1e1712",
+    "belt": null,
+    "coat": "rgb(71,80,44)",
+    "trim": "#b5332a",
+    "plume": "#c63b2e",
+    "pennant": [
+     "#86b8e8",
+     "#f4f1e6"
+    ],
+    "poncho": "#5f6b3a",
+    "mount": null,
+    "side": "p",
+    "band": null,
+    "hatC": "#7a6a4a"
+   },
+   "e": {
+    "hat": "gaucho",
+    "weapon": "knife",
+    "skin": "#b5835e",
+    "pants": "#e4dccb",
+    "boots": "#1e1712",
+    "belt": null,
+    "coat": "rgb(80,68,44)",
+    "trim": "#e5d6a2",
+    "plume": "#e8dfc6",
+    "pennant": [
+     "#c7372b",
+     "#e8c45a"
+    ],
+    "poncho": "#6b5a3a",
+    "mount": null,
+    "side": "e",
+    "band": "#e5d6a2",
+    "hatC": "#7a6a4a"
+   }
+  },
+  "blandengues": {
+   "look": {
+    "mount": "#4b3220",
+    "uniform": true,
+    "hat": "bicorne",
+    "weapon": "lance",
+    "coat": [
+     "#8a6a3a",
+     "#8a6a3a"
+    ],
+    "trimC": [
+     "#1f2f55",
+     "#b33a2a"
+    ],
+    "beltC": "#3a2716",
+    "pantsC": "#e8dfc8"
+   },
+   "count": 1,
+   "big": false,
+   "legend": false,
+   "cav": true,
+   "p": {
+    "hat": "bicorne",
+    "weapon": "lance",
+    "skin": "#b5835e",
+    "pants": "#e8dfc8",
+    "boots": "#1e1712",
+    "belt": "#3a2716",
+    "coat": "#8a6a3a",
+    "trim": "#1f2f55",
+    "plume": "#c63b2e",
+    "pennant": [
+     "#86b8e8",
+     "#f4f1e6"
+    ],
+    "poncho": null,
+    "mount": "#4b3220",
+    "side": "p"
+   },
+   "e": {
+    "hat": "bicorne",
+    "weapon": "lance",
+    "skin": "#b5835e",
+    "pants": "#e8dfc8",
+    "boots": "#1e1712",
+    "belt": "#3a2716",
+    "coat": "#8a6a3a",
+    "trim": "#b33a2a",
+    "plume": "#e8dfc6",
+    "pennant": [
+     "#c7372b",
+     "#e8c45a"
+    ],
+    "poncho": null,
+    "mount": "#4b3220",
+    "side": "e"
+   }
+  },
+  "pardos": {
+   "look": {
+    "uniform": true,
+    "hat": "cap",
+    "hatC": [
+     "#e8e2d0",
+     "#e8e2d0"
+    ],
+    "weapon": "bayonet",
+    "coat": [
+     "#f0ead8",
+     "#efe7d2"
+    ],
+    "trimC": [
+     "#2a3d6b",
+     "#9b2c22"
+    ],
+    "beltC": [
+     "#2a3d6b",
+     "#9b2c22"
+    ],
+    "pantsC": "#2a2a36",
+    "dark": true
+   },
+   "count": 4,
+   "big": false,
+   "legend": false,
+   "cav": false,
+   "p": {
+    "hat": "cap",
+    "weapon": "bayonet",
+    "skin": "#5e3b24",
+    "pants": "#2a2a36",
+    "boots": "#1e1712",
+    "belt": "#2a3d6b",
+    "coat": "#f0ead8",
+    "trim": "#2a3d6b",
+    "plume": "#c63b2e",
+    "pennant": [
+     "#86b8e8",
+     "#f4f1e6"
+    ],
+    "poncho": null,
+    "mount": null,
+    "side": "p",
+    "hatC": "#e8e2d0"
+   },
+   "e": {
+    "hat": "cap",
+    "weapon": "bayonet",
+    "skin": "#5e3b24",
+    "pants": "#2a2a36",
+    "boots": "#1e1712",
+    "belt": "#9b2c22",
+    "coat": "#efe7d2",
+    "trim": "#9b2c22",
+    "plume": "#e8dfc6",
+    "pennant": [
+     "#c7372b",
+     "#e8c45a"
+    ],
+    "poncho": null,
+    "mount": null,
+    "side": "e",
+    "hatC": "#e8e2d0"
+   }
+  },
+  "canon": {
+   "look": {
+    "cannon": true
+   },
+   "count": 1,
+   "big": false,
+   "legend": false,
+   "cav": false,
+   "p": {
+    "hat": "none",
+    "weapon": "none",
+    "skin": "#b5835e",
+    "pants": "#d9d2c0",
+    "boots": "#1e1712",
+    "belt": null,
+    "coat": "#555",
+    "trim": "#b5332a",
+    "plume": "#c63b2e",
+    "pennant": [
+     "#86b8e8",
+     "#f4f1e6"
+    ],
+    "poncho": null,
+    "mount": null,
+    "side": "p"
+   },
+   "e": {
+    "hat": "none",
+    "weapon": "none",
+    "skin": "#b5835e",
+    "pants": "#d9d2c0",
+    "boots": "#1e1712",
+    "belt": null,
+    "coat": "#555",
+    "trim": "#e5d6a2",
+    "plume": "#e8dfc6",
+    "pennant": [
+     "#c7372b",
+     "#e8c45a"
+    ],
+    "poncho": null,
+    "mount": null,
+    "side": "e"
+   }
+  },
+  "granaderos": {
+   "look": {
+    "mount": "#2f2118",
+    "uniform": true,
+    "granadero": true,
+    "hat": "morrion",
+    "weapon": "saber"
+   },
+   "count": 2,
+   "big": false,
+   "legend": false,
+   "cav": true,
+   "p": {
+    "hat": "morrion",
+    "weapon": "saber",
+    "skin": "#b5835e",
+    "pants": "#1b2647",
+    "boots": "#1e1712",
+    "belt": "#ece6d4",
+    "coat": "#1b2647",
+    "trim": "#c23a2c",
+    "plume": "#c63b2e",
+    "pennant": [
+     "#86b8e8",
+     "#f4f1e6"
+    ],
+    "poncho": null,
+    "mount": "#2f2118",
+    "side": "p"
+   },
+   "e": {
+    "hat": "morrion",
+    "weapon": "saber",
+    "skin": "#b5835e",
+    "pants": "#e3ddcc",
+    "boots": "#1e1712",
+    "belt": "#f0e9d7",
+    "coat": "#8c2b22",
+    "trim": "#e5d6a2",
+    "plume": "#e8dfc6",
+    "pennant": [
+     "#c7372b",
+     "#e8c45a"
+    ],
+    "poncho": null,
+    "mount": "#2f2118",
+    "side": "e"
+   }
+  },
+  "montoneras": {
+   "look": {
+    "mount": "#8a6038",
+    "poncho": [
+     "#a2402a",
+     "#4a463d"
+    ],
+    "hat": "gaucho",
+    "hatC": "#2b2016",
+    "weapon": "lance",
+    "sash": [
+     "#e8dfc8",
+     "#c7372b"
+    ]
+   },
+   "count": 6,
+   "big": false,
+   "legend": false,
+   "cav": true,
+   "p": {
+    "hat": "gaucho",
+    "weapon": "lance",
+    "skin": "#b5835e",
+    "pants": "#e4dccb",
+    "boots": "#1e1712",
+    "belt": null,
+    "coat": "rgb(122,48,32)",
+    "trim": "#b5332a",
+    "plume": "#c63b2e",
+    "pennant": [
+     "#86b8e8",
+     "#f4f1e6"
+    ],
+    "poncho": "#a2402a",
+    "mount": "#8a6038",
+    "side": "p",
+    "band": null,
+    "sash": "#e8dfc8",
+    "hatC": "#2b2016"
+   },
+   "e": {
+    "hat": "gaucho",
+    "weapon": "lance",
+    "skin": "#b5835e",
+    "pants": "#e4dccb",
+    "boots": "#1e1712",
+    "belt": null,
+    "coat": "rgb(56,53,46)",
+    "trim": "#e5d6a2",
+    "plume": "#e8dfc6",
+    "pennant": [
+     "#c7372b",
+     "#e8c45a"
+    ],
+    "poncho": "#4a463d",
+    "mount": "#8a6038",
+    "side": "e",
+    "band": "#e5d6a2",
+    "sash": "#c7372b",
+    "hatC": "#2b2016"
+   }
+  },
+  "tambor": {
+   "look": {
+    "uniform": true,
+    "hat": "shako",
+    "weapon": "drum",
+    "coat": [
+     "#a83a2c",
+     "#2a3d6b"
+    ],
+    "trimC": [
+     "#f2ecdc",
+     "#f2ecdc"
+    ],
+    "beltC": "#f2ecdc",
+    "plumeC": [
+     "#86b8e8",
+     "#e8c45a"
+    ]
+   },
+   "count": 1,
+   "big": false,
+   "legend": false,
+   "cav": false,
+   "p": {
+    "hat": "shako",
+    "weapon": "drum",
+    "skin": "#b5835e",
+    "pants": "#e3ddcc",
+    "boots": "#1e1712",
+    "belt": "#f2ecdc",
+    "coat": "#a83a2c",
+    "trim": "#f2ecdc",
+    "plume": "#86b8e8",
+    "pennant": [
+     "#86b8e8",
+     "#f4f1e6"
+    ],
+    "poncho": null,
+    "mount": null,
+    "side": "p"
+   },
+   "e": {
+    "hat": "shako",
+    "weapon": "drum",
+    "skin": "#b5835e",
+    "pants": "#e3ddcc",
+    "boots": "#1e1712",
+    "belt": "#f2ecdc",
+    "coat": "#2a3d6b",
+    "trim": "#f2ecdc",
+    "plume": "#e8c45a",
+    "pennant": [
+     "#c7372b",
+     "#e8c45a"
+    ],
+    "poncho": null,
+    "mount": null,
+    "side": "e"
+   }
+  },
+  "cazadores": {
+   "look": {
+    "uniform": true,
+    "hat": "shako",
+    "weapon": "musket",
+    "coat": [
+     "#24331f",
+     "#4a4a2a"
+    ],
+    "trimC": [
+     "#9a2a22",
+     "#e8c45a"
+    ],
+    "plumeC": [
+     "#1a1a1a",
+     "#e8dfc6"
+    ],
+    "pantsC": [
+     "#3a3a2a",
+     "#d8d0bc"
+    ],
+    "beltC": "#2a1f14"
+   },
+   "count": 1,
+   "big": false,
+   "legend": false,
+   "cav": false,
+   "p": {
+    "hat": "shako",
+    "weapon": "musket",
+    "skin": "#b5835e",
+    "pants": "#3a3a2a",
+    "boots": "#1e1712",
+    "belt": "#2a1f14",
+    "coat": "#24331f",
+    "trim": "#9a2a22",
+    "plume": "#1a1a1a",
+    "pennant": [
+     "#86b8e8",
+     "#f4f1e6"
+    ],
+    "poncho": null,
+    "mount": null,
+    "side": "p"
+   },
+   "e": {
+    "hat": "shako",
+    "weapon": "musket",
+    "skin": "#b5835e",
+    "pants": "#d8d0bc",
+    "boots": "#1e1712",
+    "belt": "#2a1f14",
+    "coat": "#4a4a2a",
+    "trim": "#e8c45a",
+    "plume": "#e8dfc6",
+    "pennant": [
+     "#c7372b",
+     "#e8c45a"
+    ],
+    "poncho": null,
+    "mount": null,
+    "side": "e"
+   }
+  },
+  "husares": {
+   "look": {
+    "mount": "#6b4a2a",
+    "uniform": true,
+    "hat": "tallshako",
+    "weapon": "musket",
+    "coat": [
+     "#7a1f22",
+     "#1f3a5a"
+    ],
+    "trimC": [
+     "#e8c45a",
+     "#e8c45a"
+    ],
+    "beltC": "#e8c45a",
+    "plumeC": [
+     "#f2efe6",
+     "#c7372b"
+    ],
+    "pantsC": "#e8dfc8"
+   },
+   "count": 2,
+   "big": false,
+   "legend": false,
+   "cav": true,
+   "p": {
+    "hat": "tallshako",
+    "weapon": "musket",
+    "skin": "#b5835e",
+    "pants": "#e8dfc8",
+    "boots": "#1e1712",
+    "belt": "#e8c45a",
+    "coat": "#7a1f22",
+    "trim": "#e8c45a",
+    "plume": "#f2efe6",
+    "pennant": [
+     "#86b8e8",
+     "#f4f1e6"
+    ],
+    "poncho": null,
+    "mount": "#6b4a2a",
+    "side": "p"
+   },
+   "e": {
+    "hat": "tallshako",
+    "weapon": "musket",
+    "skin": "#b5835e",
+    "pants": "#e8dfc8",
+    "boots": "#1e1712",
+    "belt": "#e8c45a",
+    "coat": "#1f3a5a",
+    "trim": "#e8c45a",
+    "plume": "#c7372b",
+    "pennant": [
+     "#c7372b",
+     "#e8c45a"
+    ],
+    "poncho": null,
+    "mount": "#6b4a2a",
+    "side": "e"
+   }
+  },
+  "metralla": {
+   "look": {
+    "cannon": true,
+    "grape": true
+   },
+   "count": 1,
+   "big": false,
+   "legend": false,
+   "cav": false,
+   "p": {
+    "hat": "none",
+    "weapon": "none",
+    "skin": "#b5835e",
+    "pants": "#d9d2c0",
+    "boots": "#1e1712",
+    "belt": null,
+    "coat": "#555",
+    "trim": "#b5332a",
+    "plume": "#c63b2e",
+    "pennant": [
+     "#86b8e8",
+     "#f4f1e6"
+    ],
+    "poncho": null,
+    "mount": null,
+    "side": "p",
+    "iron": true
+   },
+   "e": {
+    "hat": "none",
+    "weapon": "none",
+    "skin": "#b5835e",
+    "pants": "#d9d2c0",
+    "boots": "#1e1712",
+    "belt": null,
+    "coat": "#555",
+    "trim": "#e5d6a2",
+    "plume": "#e8dfc6",
+    "pennant": [
+     "#c7372b",
+     "#e8c45a"
+    ],
+    "poncho": null,
+    "mount": null,
+    "side": "e",
+    "iron": true
+   }
+  },
+  "globo": {
+   "look": {
+    "balloon": true
+   },
+   "count": 1,
+   "big": false,
+   "legend": false,
+   "cav": false,
+   "p": {
+    "hat": "none",
+    "weapon": "none",
+    "skin": "#b5835e",
+    "pants": "#d9d2c0",
+    "boots": "#1e1712",
+    "belt": null,
+    "coat": "#555",
+    "trim": "#b5332a",
+    "plume": "#c63b2e",
+    "pennant": [
+     "#86b8e8",
+     "#f4f1e6"
+    ],
+    "poncho": null,
+    "mount": null,
+    "side": "p"
+   },
+   "e": {
+    "hat": "none",
+    "weapon": "none",
+    "skin": "#b5835e",
+    "pants": "#d9d2c0",
+    "boots": "#1e1712",
+    "belt": null,
+    "coat": "#555",
+    "trim": "#e5d6a2",
+    "plume": "#e8dfc6",
+    "pennant": [
+     "#c7372b",
+     "#e8c45a"
+    ],
+    "poncho": null,
+    "mount": null,
+    "side": "e"
+   }
+  },
+  "juana": {
+   "look": {
+    "juana": true,
+    "weapon": "saber",
+    "hat": "plume"
+   },
+   "count": 1,
+   "big": false,
+   "legend": true,
+   "cav": false,
+   "p": {
+    "hat": "plume",
+    "weapon": "saber",
+    "skin": "#c99a76",
+    "pants": "#3a2a22",
+    "boots": "#1e1712",
+    "belt": "#d9b24f",
+    "coat": "#2a3d6b",
+    "trim": "#d9b24f",
+    "plume": "#c63b2e",
+    "pennant": [
+     "#86b8e8",
+     "#f4f1e6"
+    ],
+    "poncho": null,
+    "mount": null,
+    "side": "p",
+    "hair": true
+   },
+   "e": {
+    "hat": "plume",
+    "weapon": "saber",
+    "skin": "#c99a76",
+    "pants": "#3a2a22",
+    "boots": "#1e1712",
+    "belt": "#d9b24f",
+    "coat": "#8c2b22",
+    "trim": "#d9b24f",
+    "plume": "#e8dfc6",
+    "pennant": [
+     "#c7372b",
+     "#e8c45a"
+    ],
+    "poncho": null,
+    "mount": null,
+    "side": "e",
+    "hair": true
+   }
+  },
+  "cabral": {
+   "look": {
+    "uniform": true,
+    "granadero": true,
+    "hat": "morrion",
+    "weapon": "musketShoulder",
+    "sergeant": true,
+    "pantsC": [
+     "#e3ddcc",
+     "#e3ddcc"
+    ]
+   },
+   "count": 1,
+   "big": false,
+   "legend": true,
+   "cav": false,
+   "p": {
+    "hat": "morrion",
+    "weapon": "musketShoulder",
+    "skin": "#b5835e",
+    "pants": "#e3ddcc",
+    "boots": "#1e1712",
+    "belt": "#ece6d4",
+    "coat": "#1b2647",
+    "trim": "#c23a2c",
+    "plume": "#c63b2e",
+    "pennant": [
+     "#86b8e8",
+     "#f4f1e6"
+    ],
+    "poncho": null,
+    "mount": null,
+    "side": "p",
+    "stripe": true
+   },
+   "e": {
+    "hat": "morrion",
+    "weapon": "musketShoulder",
+    "skin": "#b5835e",
+    "pants": "#e3ddcc",
+    "boots": "#1e1712",
+    "belt": "#f0e9d7",
+    "coat": "#8c2b22",
+    "trim": "#e5d6a2",
+    "plume": "#e8dfc6",
+    "pennant": [
+     "#c7372b",
+     "#e8c45a"
+    ],
+    "poncho": null,
+    "mount": null,
+    "side": "e",
+    "stripe": true
+   }
+  },
+  "guerrillero": {
+   "look": {
+    "poncho": [
+     "#5a3d26",
+     "#3c3a35"
+    ],
+    "hat": "kerchief",
+    "weapon": "knife"
+   },
+   "count": 1,
+   "big": false,
+   "legend": false,
+   "cav": false,
+   "p": {
+    "hat": "kerchief",
+    "weapon": "knife",
+    "skin": "#b5835e",
+    "pants": "#e4dccb",
+    "boots": "#1e1712",
+    "belt": null,
+    "coat": "rgb(68,46,29)",
+    "trim": "#b5332a",
+    "plume": "#c63b2e",
+    "pennant": [
+     "#86b8e8",
+     "#f4f1e6"
+    ],
+    "poncho": "#5a3d26",
+    "mount": null,
+    "side": "p",
+    "band": null
+   },
+   "e": {
+    "hat": "kerchief",
+    "weapon": "knife",
+    "skin": "#b5835e",
+    "pants": "#e4dccb",
+    "boots": "#1e1712",
+    "belt": null,
+    "coat": "rgb(45,44,40)",
+    "trim": "#e5d6a2",
+    "plume": "#e8dfc6",
+    "pennant": [
+     "#c7372b",
+     "#e8c45a"
+    ],
+    "poncho": "#3c3a35",
+    "mount": null,
+    "side": "e",
+    "band": "#e5d6a2"
+   }
+  }
+ },
+ "cmds": {
+  "sanmartin": {
+   "side": "p",
+   "look": {
+    "uniform": true,
+    "granadero": true,
+    "hat": "bicorne",
+    "weapon": "saber",
+    "mount": "#2f2118"
+   },
+   "P": {
+    "hat": "bicorne",
+    "weapon": "saber",
+    "skin": "#c99a76",
+    "pants": "#1b2647",
+    "boots": "#1e1712",
+    "belt": "#ece6d4",
+    "coat": "#1b2647",
+    "trim": "#c23a2c",
+    "plume": "#c63b2e",
+    "pennant": [
+     "#86b8e8",
+     "#f4f1e6"
+    ],
+    "poncho": null,
+    "mount": "#2f2118",
+    "side": "p"
+   }
+  },
+  "belgrano": {
+   "side": "p",
+   "look": {
+    "uniform": true,
+    "hat": "bicorne",
+    "weapon": "flag"
+   },
+   "P": {
+    "hat": "bicorne",
+    "weapon": "flag",
+    "skin": "#c99a76",
+    "pants": "#e3ddcc",
+    "boots": "#1e1712",
+    "belt": "#ece6d4",
+    "coat": "#1f2f55",
+    "trim": "#b5332a",
+    "plume": "#c63b2e",
+    "pennant": [
+     "#86b8e8",
+     "#f4f1e6"
+    ],
+    "poncho": null,
+    "mount": null,
+    "side": "p"
+   }
+  },
+  "guemes": {
+   "side": "p",
+   "look": {
+    "poncho": [
+     "#9b2f22",
+     "#9b2f22"
+    ],
+    "hat": "gaucho",
+    "weapon": "saber",
+    "mount": "#5a3a22"
+   },
+   "P": {
+    "hat": "gaucho",
+    "weapon": "saber",
+    "skin": "#c99a76",
+    "pants": "#e4dccb",
+    "boots": "#1e1712",
+    "belt": null,
+    "coat": "rgb(116,35,26)",
+    "trim": "#b5332a",
+    "plume": "#c63b2e",
+    "pennant": [
+     "#86b8e8",
+     "#f4f1e6"
+    ],
+    "poncho": "#9b2f22",
+    "mount": "#5a3a22",
+    "side": "p",
+    "band": null
+   }
+  },
+  "liniers": {
+   "side": "p",
+   "look": {
+    "uniform": true,
+    "hat": "bicorne",
+    "weapon": "saber"
+   },
+   "P": {
+    "hat": "bicorne",
+    "weapon": "saber",
+    "skin": "#c99a76",
+    "pants": "#e3ddcc",
+    "boots": "#1e1712",
+    "belt": "#ece6d4",
+    "coat": "#1f2f55",
+    "trim": "#b5332a",
+    "plume": "#c63b2e",
+    "pennant": [
+     "#86b8e8",
+     "#f4f1e6"
+    ],
+    "poncho": null,
+    "mount": null,
+    "side": "p"
+   }
+  },
+  "alvear": {
+   "side": "p",
+   "look": {
+    "uniform": true,
+    "hat": "bicorne",
+    "weapon": "saber",
+    "mount": "#4b3220"
+   },
+   "P": {
+    "hat": "bicorne",
+    "weapon": "saber",
+    "skin": "#c99a76",
+    "pants": "#e3ddcc",
+    "boots": "#1e1712",
+    "belt": "#ece6d4",
+    "coat": "#1f2f55",
+    "trim": "#b5332a",
+    "plume": "#c63b2e",
+    "pennant": [
+     "#86b8e8",
+     "#f4f1e6"
+    ],
+    "poncho": null,
+    "mount": "#4b3220",
+    "side": "p"
+   }
+  },
+  "beresford": {
+   "side": "e",
+   "look": {
+    "uniform": true,
+    "hat": "bicorne",
+    "weapon": "saber"
+   },
+   "P": {
+    "hat": "bicorne",
+    "weapon": "saber",
+    "skin": "#c99a76",
+    "pants": "#e3ddcc",
+    "boots": "#1e1712",
+    "belt": "#f0e9d7",
+    "coat": "#8c2b22",
+    "trim": "#e5d6a2",
+    "plume": "#e8dfc6",
+    "pennant": [
+     "#c7372b",
+     "#e8c45a"
+    ],
+    "poncho": null,
+    "mount": null,
+    "side": "e"
+   }
+  },
+  "whitelocke": {
+   "side": "e",
+   "look": {
+    "uniform": true,
+    "hat": "bicorne",
+    "weapon": "flag"
+   },
+   "P": {
+    "hat": "bicorne",
+    "weapon": "flag",
+    "skin": "#c99a76",
+    "pants": "#e3ddcc",
+    "boots": "#1e1712",
+    "belt": "#f0e9d7",
+    "coat": "#8c2b22",
+    "trim": "#e5d6a2",
+    "plume": "#e8dfc6",
+    "pennant": [
+     "#c7372b",
+     "#e8c45a"
+    ],
+    "poncho": null,
+    "mount": null,
+    "side": "e"
+   }
+  },
+  "laserna": {
+   "side": "e",
+   "look": {
+    "uniform": true,
+    "hat": "bicorne",
+    "weapon": "saber",
+    "mount": "#2f2118"
+   },
+   "P": {
+    "hat": "bicorne",
+    "weapon": "saber",
+    "skin": "#c99a76",
+    "pants": "#e3ddcc",
+    "boots": "#1e1712",
+    "belt": "#f0e9d7",
+    "coat": "#8c2b22",
+    "trim": "#e5d6a2",
+    "plume": "#e8dfc6",
+    "pennant": [
+     "#c7372b",
+     "#e8c45a"
+    ],
+    "poncho": null,
+    "mount": "#2f2118",
+    "side": "e"
+   }
+  },
+  "barbacena": {
+   "side": "e",
+   "look": {
+    "uniform": true,
+    "hat": "shako",
+    "weapon": "saber",
+    "mount": "#5a3a22"
+   },
+   "P": {
+    "hat": "shako",
+    "weapon": "saber",
+    "skin": "#c99a76",
+    "pants": "#e3ddcc",
+    "boots": "#1e1712",
+    "belt": "#f0e9d7",
+    "coat": "#8c2b22",
+    "trim": "#e5d6a2",
+    "plume": "#e8dfc6",
+    "pennant": [
+     "#c7372b",
+     "#e8c45a"
+    ],
+    "poncho": null,
+    "mount": "#5a3a22",
+    "side": "e"
+   }
+  },
+  "cordoba": {
+   "side": "e",
+   "look": {
+    "uniform": true,
+    "hat": "bicorne",
+    "weapon": "saber"
+   },
+   "P": {
+    "hat": "bicorne",
+    "weapon": "saber",
+    "skin": "#c99a76",
+    "pants": "#e3ddcc",
+    "boots": "#1e1712",
+    "belt": "#f0e9d7",
+    "coat": "#8c2b22",
+    "trim": "#e5d6a2",
+    "plume": "#e8dfc6",
+    "pennant": [
+     "#c7372b",
+     "#e8c45a"
+    ],
+    "poncho": null,
+    "mount": null,
+    "side": "e"
+   }
+  },
+  "tristan": {
+   "side": "e",
+   "look": {
+    "uniform": true,
+    "hat": "bicorne",
+    "weapon": "saber",
+    "mount": "#5a3a22"
+   },
+   "P": {
+    "hat": "bicorne",
+    "weapon": "saber",
+    "skin": "#c99a76",
+    "pants": "#e3ddcc",
+    "boots": "#1e1712",
+    "belt": "#f0e9d7",
+    "coat": "#8c2b22",
+    "trim": "#e5d6a2",
+    "plume": "#e8dfc6",
+    "pennant": [
+     "#c7372b",
+     "#e8c45a"
+    ],
+    "poncho": null,
+    "mount": "#5a3a22",
+    "side": "e"
+   }
+  },
+  "zabala": {
+   "side": "e",
+   "look": {
+    "uniform": true,
+    "hat": "shako",
+    "weapon": "saber"
+   },
+   "P": {
+    "hat": "shako",
+    "weapon": "saber",
+    "skin": "#c99a76",
+    "pants": "#e3ddcc",
+    "boots": "#1e1712",
+    "belt": "#f0e9d7",
+    "coat": "#8c2b22",
+    "trim": "#e5d6a2",
+    "plume": "#e8dfc6",
+    "pennant": [
+     "#c7372b",
+     "#e8c45a"
+    ],
+    "poncho": null,
+    "mount": null,
+    "side": "e"
+   }
+  },
+  "maroto": {
+   "side": "e",
+   "look": {
+    "uniform": true,
+    "hat": "morrion",
+    "weapon": "saber",
+    "mount": "#2f2118"
+   },
+   "P": {
+    "hat": "morrion",
+    "weapon": "saber",
+    "skin": "#c99a76",
+    "pants": "#e3ddcc",
+    "boots": "#1e1712",
+    "belt": "#f0e9d7",
+    "coat": "#8c2b22",
+    "trim": "#e5d6a2",
+    "plume": "#e8dfc6",
+    "pennant": [
+     "#c7372b",
+     "#e8c45a"
+    ],
+    "poncho": null,
+    "mount": "#2f2118",
+    "side": "e"
+   }
+  },
+  "osorio": {
+   "side": "e",
+   "look": {
+    "uniform": true,
+    "hat": "bicorne",
+    "weapon": "flag",
+    "mount": "#4b3220"
+   },
+   "P": {
+    "hat": "bicorne",
+    "weapon": "flag",
+    "skin": "#c99a76",
+    "pants": "#e3ddcc",
+    "boots": "#1e1712",
+    "belt": "#f0e9d7",
+    "coat": "#8c2b22",
+    "trim": "#e5d6a2",
+    "plume": "#e8dfc6",
+    "pennant": [
+     "#c7372b",
+     "#e8c45a"
+    ],
+    "poncho": null,
+    "mount": "#4b3220",
+    "side": "e"
+   }
+  }
+ },
+ "sidepal": {
+  "p": {
+   "coat": "#1f2f55",
+   "trim": "#b5332a",
+   "belt": "#ece6d4",
+   "alt": "#5d6f86",
+   "plume": "#c63b2e",
+   "pennant": [
+    "#86b8e8",
+    "#f4f1e6"
+   ]
+  },
+  "e": {
+   "coat": "#8c2b22",
+   "trim": "#e5d6a2",
+   "belt": "#f0e9d7",
+   "alt": "#e9e2cf",
+   "plume": "#e8dfc6",
+   "pennant": [
+    "#c7372b",
+    "#e8c45a"
+   ]
+  }
+ }
+}
