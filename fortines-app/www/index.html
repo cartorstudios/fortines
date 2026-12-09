@@ -1341,7 +1341,7 @@ function drawBateria(c,b,t){const{x,y}=b,side=b.side||'p';c.save();
    ========================================================= */
 const UMETA={"canon":{"kind":"cannon","span":3.8,"anchor":0.6555},"globo":{"kind":"balloon","span":5.0,"anchor":0.8467},"tambor":{"kind":"foot","span":3.2,"anchor":0.7832},"juana":{"kind":"foot","span":3.2,"anchor":0.7832},"boleadores":{"kind":"foot","span":3.2,"anchor":0.7832},"metralla":{"kind":"iron","span":3.8,"anchor":0.6555},"chasqui":{"kind":"mounted","span":4.6,"anchor":0.757},"milicianos":{"kind":"foot","span":3.2,"anchor":0.7832},"tiradores":{"kind":"foot","span":3.2,"anchor":0.7832},"lanceros":{"kind":"foot","span":3.2,"anchor":0.7832},"patricios":{"kind":"foot","span":3.2,"anchor":0.7832},"baqueano":{"kind":"foot","span":3.2,"anchor":0.7832},"blandengues":{"kind":"mounted","span":4.6,"anchor":0.757},"pardos":{"kind":"foot","span":3.2,"anchor":0.7832},"granaderos":{"kind":"mounted","span":4.6,"anchor":0.757},"montoneras":{"kind":"mounted","span":4.6,"anchor":0.757},"cazadores":{"kind":"foot","span":3.2,"anchor":0.7832},"husares":{"kind":"mounted","span":4.6,"anchor":0.757},"cabral":{"kind":"foot","span":3.2,"anchor":0.7832},"guerrillero":{"kind":"foot","span":3.2,"anchor":0.7832}};
 const BMETA={fort:[96,128,.76],cmd:[136,136,.66],posta:[72,72,.66],trinchera:[72,56,.62],bateria:[64,64,.64],pulperia:[64,72,.70]};
-const UPX=19,UFR=128;
+const UPX=16.5,UFR=128;
 const ART={img:{},ok:{}};
 function artSrc(file){return (window.__ART&&window.__ART[file])||('art/'+file)}
 function artImg(key,file){if(ART.img[key])return ART.img[key];const im=new Image();ART.img[key]=im;
@@ -1758,7 +1758,12 @@ function lurkStep(u,dt){
   if(g){
     if(!u.lurk)G.fx.push({type:'label',x:u.x,y:u.y-24,text:'Al acecho…',t:0,dur:1.1,side:u.side});
     u.lurk=(u.lurk||0)+dt;u.goHide=null;
-    if(u.lurk>10){u.lurk=0;u.lurkCD=6;return false} // se cansan de esperar
+    // si el que esperan no se acerca (un tirador que dispara quieto), salen a buscarlo
+    if(u.lurkE!==e){u.lurkE=e;u.lurkD=ed;u.lurkStill=0}
+    if(ed<u.lurkD-1.5){u.lurkD=ed;u.lurkStill=0}else u.lurkStill+=dt;
+    const shooter=e.d.ranged||e.d.range>40||e.atkT>0;
+    if(u.lurkStill>(shooter?1.2:3)||u.lurk>10){u.lurk=0;u.lurkCD=6;u.target=e;u.locked=false;u.lurkE=null;
+      G.fx.push({type:'label',x:u.x,y:u.y-24,text:'¡A la carga!',t:0,dur:1,side:u.side});return false}
     u.moving=false;if(Math.abs(e.y-u.y)>2)u.face=e.y>u.y?1:-1;return true}
   // buscar pasto cerca para esconderse
   let best=null,bd=70;

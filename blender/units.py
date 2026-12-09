@@ -11,7 +11,7 @@ OUT = '/home/claude/work/blender/out/units'; os.makedirs(OUT, exist_ok=True)
 FR = 128; ELEV = 38
 KIND = {'canon': 'cannon', 'metralla': 'iron', 'globo': 'balloon'}
 CAM = {'foot': (3.2, 1.15), 'mounted': (4.6, 1.5), 'cannon': (3.8, 0.75), 'iron': (3.8, 0.75), 'balloon': (5.0, 2.2)}
-WALK = [1.0, 0.35, -1.0, -0.35]
+WALK = [1.0, 0.0, -1.0, 0.0]
 
 def tweak(k, P):
     P = dict(P); P['skin'] = '#d9a27a'
