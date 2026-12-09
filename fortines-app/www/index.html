@@ -167,6 +167,9 @@ body{background:var(--bg);color:var(--parch);font-family:var(--f-body);overflow:
 .deckmeta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
 .deckmeta b{color:var(--parch)}
 .warn{color:#f0b35a;font-size:13px;margin:0}
+.panel.upd h3{font-size:26px}.panel.upd p{margin:0}
+.updAuto{display:flex;gap:10px;align-items:center;font-weight:700;min-height:44px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.35);cursor:pointer}
+.updAuto input{width:22px;height:22px;flex:none;accent-color:#2f6fd6}
 .modal{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(10,7,5,.7);
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px}
 .panel{width:100%;max-width:380px;max-height:100%;overflow:auto;background:linear-gradient(#ecdfc0,#d4c197);color:var(--ink);border:1px solid #7a6040;border-radius:8px;
@@ -346,6 +349,7 @@ body{background:var(--bg);color:var(--parch);font-family:var(--f-body);overflow:
        <section class="page" data-v="vHelp">
       <div class="sheet" id="vHelp">
         <h2>Cómo se juega</h2>
+        <label class="updAuto" id="updOptRow" hidden><input type="checkbox" id="updOpt"> Actualizar el juego automáticamente</label>
         <div class="detail help">
           <p><b>Objetivo.</b> Derribá la Comandancia enemiga y ganás al toque. Si se termina el tiempo (3 minutos), gana quien haya tirado más fortines. Si hay empate, viene 1 minuto de muerte súbita.</p>
           <p><b>Lo que hace distinto a Fortines.</b> Acá no gana el que pega más fuerte: gana el que quiebra al otro. Las tropas se asustan, el terreno esconde y los recursos se pelean.</p>
@@ -419,6 +423,14 @@ body{background:var(--bg);color:var(--parch);font-family:var(--f-body);overflow:
     </div>
   </div>
 
+  <div class="modal" id="updModal" hidden>
+  <div class="panel upd" role="dialog" aria-modal="true" aria-labelledby="updT">
+    <h3 id="updT">¡Nueva versión de Fortines!</h3>
+    <p id="updTxt">Hay una actualización con mejoras y novedades.</p>
+    <label class="updAuto"><input type="checkbox" id="updAuto"> Actualizar automáticamente de ahora en adelante</label>
+    <div class="row"><button class="btn" id="updGo">Actualizar</button><button class="btn ghost" id="updLater">Más tarde</button></div>
+  </div>
+</div>
   <div class="modal" id="cardModal" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="mName">
     <div class="top2"><div id="mArt"></div><div><h3 id="mName"></h3><div class="meta" id="mMeta"></div><p id="mDesc"></p></div></div>
@@ -2737,6 +2749,7 @@ function resumeGame(){if(G)G.paused=false;pauseEl.hidden=true}
 document.getElementById('resumeBtn').addEventListener('click',()=>{SFX.click();resumeGame()});
 document.getElementById('quitBtn').addEventListener('click',()=>{SFX.click();pauseEl.hidden=true;if(G){G.paused=false;endGame('e')}});
 function goBack(){
+  {const um=document.getElementById('updModal');if(um&&!um.hidden){document.getElementById('updLater').click();return true}}
   if(!modal.hidden){modal.hidden=true;return true}
   if(!pauseEl.hidden){resumeGame();return true}
   if(inBattle()){pauseGame();return true}
@@ -2761,6 +2774,44 @@ function toast(t){let el=document.getElementById('toast');if(!el){el=document.cr
   el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),1800)}
 if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()){
   capOn('backButton',onBack);capOn('pause',()=>{SFX.suspend();pauseGame()});capOn('resume',()=>{SFX.resume()})}
+
+/* ---------- actualizaciones desde Google Play ---------- */
+const UPD={auto:false,info:null,waiting:false};
+try{UPD.auto=localStorage.getItem('fortines.autoupd')==='1'}catch(e){}
+function setAutoUpd(v){UPD.auto=!!v;try{localStorage.setItem('fortines.autoupd',v?'1':'0')}catch(e){}
+  const a=document.getElementById('updAuto'),b=document.getElementById('updOpt');if(a)a.checked=UPD.auto;if(b)b.checked=UPD.auto}
+function updCall(m,o){const C=window.Capacitor;if(!C)return Promise.reject('sin capacitor');
+  if(C.Plugins&&C.Plugins.AppUpdate&&C.Plugins.AppUpdate[m])return C.Plugins.AppUpdate[m](o||{});
+  if(C.nativePromise)return C.nativePromise('AppUpdate',m,o||{});return Promise.reject('sin plugin')}
+function updListen(cb){const C=window.Capacitor;try{if(C.Plugins&&C.Plugins.AppUpdate&&C.Plugins.AppUpdate.addListener)C.Plugins.AppUpdate.addListener('onFlexibleUpdateStateChange',cb);
+  else if(C.addListener)C.addListener('AppUpdate','onFlexibleUpdateStateChange',cb)}catch(e){}}
+function updInstallWhenFree(){if(UPD.waiting)return;UPD.waiting=true;
+  const tick=()=>{if(inBattle()){setTimeout(tick,3000);return}toast('Instalando la actualización…');setTimeout(()=>updCall('completeFlexibleUpdate').catch(()=>{}),1200)};tick()}
+function updBackground(){const I=UPD.info;
+  if(I.flexibleUpdateAllowed){updListen(st=>{if(st&&st.installStatus===11)updInstallWhenFree()});
+    updCall('startFlexibleUpdate').then(r=>{toast('Descargando la actualización de Fortines…')}).catch(()=>{})}
+  else if(I.immediateUpdateAllowed)updCall('performImmediateUpdate').catch(()=>{})}
+function updNow(){const I=UPD.info;
+  if(I.immediateUpdateAllowed)updCall('performImmediateUpdate').catch(()=>updCall('openAppStore').catch(()=>{}));
+  else if(I.flexibleUpdateAllowed)updBackground();else updCall('openAppStore').catch(()=>{})}
+function updShow(){const I=UPD.info,m=document.getElementById('updModal');
+  document.getElementById('updTxt').textContent=(I.availableVersionName?`La versión ${I.availableVersionName} ya está disponible`:'Hay una versión nueva disponible')+(I.currentVersionName?` (tenés la ${I.currentVersionName}). `:'. ')+'Trae mejoras y novedades.';
+  setAutoUpd(UPD.auto);m.hidden=false}
+function updCheck(){updCall('getAppUpdateInfo').then(I=>{if(!I)return;UPD.info=I;
+  if(I.installStatus===11){updInstallWhenFree();return}
+  if(I.updateAvailability===3&&UPD.auto)return;
+  if(I.updateAvailability!==2)return;
+  if(UPD.auto){updBackground();return}
+  let sk=null;try{sk=JSON.parse(localStorage.getItem('fortines.updskip')||'null')}catch(e){}
+  if(sk&&sk.v===I.availableVersionCode&&Date.now()-sk.t<864e5)return;
+  const go=()=>{if(inBattle()){setTimeout(go,4000);return}updShow()};go()}).catch(()=>{})}
+document.getElementById('updGo').addEventListener('click',()=>{setAutoUpd(document.getElementById('updAuto').checked);document.getElementById('updModal').hidden=true;updNow()});
+document.getElementById('updLater').addEventListener('click',()=>{setAutoUpd(document.getElementById('updAuto').checked);document.getElementById('updModal').hidden=true;
+  try{localStorage.setItem('fortines.updskip',JSON.stringify({v:UPD.info&&UPD.info.availableVersionCode,t:Date.now()}))}catch(e){}
+  if(UPD.auto)updBackground()});
+document.getElementById('updOpt').addEventListener('change',e=>{setAutoUpd(e.target.checked);toast(UPD.auto?'Las actualizaciones se instalarán solas':'Te vamos a preguntar antes de actualizar')});
+if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()){
+  document.getElementById('updOptRow').hidden=false;setAutoUpd(UPD.auto);setTimeout(updCheck,2500)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.hidden)goBack()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){SFX.suspend();pauseGame()}else SFX.resume()});
 
