@@ -5,7 +5,7 @@
   "description": "Fortines: juego de cartas de batalla ambientado en la Argentina de la Independencia",
   "scripts": {
     "sync": "cap sync android",
-    "icons": "capacitor-assets generate --android --iconBackgroundColor '#17120d' --splashBackgroundColor '#17120d'"
+    "icons": "capacitor-assets generate --android --iconBackgroundColor '#6ebe5a' --splashBackgroundColor '#17120d'"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.0",
