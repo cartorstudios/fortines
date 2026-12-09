@@ -353,6 +353,9 @@ body{background:var(--bg);color:var(--parch);font-family:var(--f-body);overflow:
           <p><b>Las postas.</b> En el medio de cada mitad del campo hay una posta con su bandera. Cada posta que tenés te da 25% más de pertrechos. Para tomar la del rival, llevá tropas y quedate al lado sin enemigos cerca hasta que se complete el círculo. Si te sacan la tuya, te quedás corto de recursos.</p>
           <p><b>La moral de las tropas.</b> Cada tropa tiene una barrita amarilla de moral, debajo de la vida. Baja cuando recibe daño, cuando ven caer compañeros, con las cargas de caballería y con las explosiones. Si llega a cero, la tropa <b>se desbanda</b>: levanta un trapo blanco y huye hacia su lado unos segundos antes de volver. Los próceres (Juana Azurduy, Sargento Cabral) y el Tambor sostienen la moral de los que están cerca, y la Arenga reagrupa a los que huyen. Patricios y Granaderos aguantan más; Milicianos y Montoneras se asustan rápido.</p>
           <p><b>El pastizal.</b> Hay cuatro manchas de pasto alto cerca de los puentes. Los gauchos (Chasqui, Baqueano, Blandengues, Montoneras, Lanceros, Juana y sus guerrilleros) se esconden ahí: el rival no los ve ni les puede tirar. Si ven venir al enemigo de lejos, se meten solos en el pasto más cercano, se quedan <b>al acecho</b> y esperan a tenerlo encima para saltar: la <b>emboscada</b> pega 50% más y asusta al enemigo. Si nadie se acerca en un rato, se cansan y siguen avanzando.</p>
+          <p><b>Boleadores.</b> Gauchos que revolean boleadoras desde lejos: a la caballería la traban 2 segundos y a la infantería la frenan a la mitad.</p>
+          <p><b>Arreo de hacienda.</b> Largás 6 vacas que salen de tu lado y corren derecho por el carril que elijas. Pisotean, empujan y asustan; cada golpe las cansa. Las que llegan enteras al otro lado te dan medio pertrecho cada una.</p>
+          <p><b>El pampero.</b> A veces se levanta viento con tierra: todos ven menos lejos, 3 de cada 10 tiros se desvían y el fuego del pastizal salta para el lado del viento.</p>
           <p><b>La quema.</b> La carta Quema de pastizal prende fuego el pasto o la zona que elijas. El fuego quema a todos los que estén adentro, también a los tuyos, y saca a los escondidos. El pasto quemado tarda en volver a crecer.</p>
           <p><b>La lluvia y el río.</b> A veces se larga a llover: la pólvora se moja y los tiradores, los fortines y los cañones fallan más. Si llueve un rato, el río crece en uno de los puentes y las tropas lo cruzan muy despacio.</p>
           <p><b>Desplegar.</b> Tocá una carta y después tu mitad del campo, o arrastrala. Las tropas y estructuras van solo en tu zona. Los hechizos y el Baqueano van a cualquier lado.</p>
@@ -462,6 +465,8 @@ const CARDS={
     look:{uniform:true,hat:'shako',weapon:'musket',coat:['#2f4a2c','#5a5a32'],trimC:['#e2c35a','#c7372b'],plumeC:['#3f7a3a','#e8dfc6'],pantsC:'#d8d0bc'},desc:'2 fusileros a distancia, poca vida.'},
   lanceros:{name:'Lanceros',type:'troop',rar:'Común',cost:3,count:3,hp:260,dmg:70,hs:1.2,spd:46,range:14,r:5,antiCav:true,
     look:{poncho:['#6b3a22','#3d3a33'],hat:'gaucho',hatC:'#3a2a1a',weapon:'lance',sash:['#86b8e8','#c7372b']},desc:'3 lanceros. Doble daño a la caballería.'},
+  boleadores:{name:'Boleadores',type:'troop',rar:'Rara',cost:3,count:2,hp:240,dmg:38,hs:1.9,spd:52,range:58,r:5,proj:'bolas',tag:'gaucho',
+    look:{poncho:['#8a4f2a','#5a4a3a'],hat:'gaucho',hatC:'#4a3a2a',weapon:'knife',sash:['#c7372b','#e8dcc0']},desc:'2 gauchos que revolean boleadoras desde lejos: traban 2 s a la caballería y frenan a la infantería.'},
   patricios:{name:'Patricios',type:'troop',rar:'Común',cost:4,count:1,hp:1400,dmg:110,hs:1.5,spd:35,range:8,r:8,big:true,
     look:{uniform:true,hat:'tallshako',weapon:'bayonet',coat:['#16224a','#7a1f18'],trimC:['#c23a2c','#f0e6c8'],plumeC:['#f2efe6','#1a1a1a']},desc:'Infantería pesada. El tanque barato.'},
   baqueano:{name:'Baqueano',type:'troop',rar:'Rara',cost:2,count:1,hp:500,dmg:40,hs:1.0,spd:56,range:6,r:6,tag:'gaucho',anywhere:true,
@@ -480,6 +485,7 @@ const CARDS={
     look:{uniform:true,hat:'shako',weapon:'drum',coat:['#a83a2c','#2a3d6b'],trimC:['#f2ecdc','#f2ecdc'],beltC:'#f2ecdc',plumeC:['#86b8e8','#e8c45a']},desc:'No ataca. +25% de velocidad de ataque a los cercanos.'},
   boleadoras:{name:'Boleadoras',type:'spell',rar:'Común',cost:2,radius:42,dmg:40,desc:'Aturde 2,5 s y hace 40 de daño en un área chica.'},
   descarga:{name:'Descarga de fusilería',short:'Descarga',type:'spell',rar:'Común',cost:3,radius:55,dmg:190,desc:'190 de daño en un área mediana (30% a estructuras).'},
+  arreo:{name:'Arreo de hacienda',short:'Arreo',type:'spell',rar:'Rara',cost:4,dmg:110,desc:'Larga un tropel de 6 vacas que corre derecho hacia el enemigo: pisotean, empujan y asustan. Las vacas que llegan enteras al otro lado te dan pertrechos.'},
   barril:{name:'Barril de pólvora',short:'Barril',type:'spell',rar:'Rara',cost:4,radius:38,dmg:540,desc:'540 de daño en un área chica (40% a estructuras).'},
   arenga:{name:'Arenga',type:'spell',rar:'Épica',cost:3,radius:60,desc:'Cura el 30% de la vida y da +35% de daño por 6 s.'},
   trinchera:{name:'Trinchera',type:'build',rar:'Común',cost:3,hp:900,life:30,r:15,desc:'Bloquea y absorbe daño. Dura 30 s.'},
@@ -516,6 +522,8 @@ const TIPS={
   montoneras:['Tropas solas y lentas','Descarga y Barril'],
   tambor:['Potenciar un grupo grande','Cualquier ataque: no se defiende'],
   boleadoras:['Cortar cargas de caballería','Tropas muy resistentes'],
+  boleadores:['Trabar Granaderos, Húsares y Blandengues','Tiradores y Descarga'],
+  arreo:['Desarmar grupos que vienen por un carril y juntar pertrechos','Patricios y fortines: las vacas se frenan'],
   descarga:['Limpiar Milicianos, Montoneras y Tiradores','Patricios y Juana Azurduy'],
   barril:['Grupos apretados y rematar fortines','Tropas desparramadas'],
   arenga:['Ganar un choque parejo','Usarla con pocas tropas'],
@@ -543,6 +551,8 @@ const HIST={
   granaderos:'El Regimiento de Granaderos a Caballo lo creó San Martín en 1812. Su primer combate fue San Lorenzo, en 1813. Hoy son la escolta presidencial.',
   montoneras:'Caballería irregular de gauchos que seguía a los caudillos. Peleaban con lanza, boleadoras y mucha movilidad.',
   tambor:'Los tambores marcaban el paso y transmitían órdenes en el ruido de la batalla. Muchos eran chicos, como Pedro Ríos, el "tambor de Tacuarí", de 12 años.',
+  boleadores:'Los gauchos cazaban ñandúes y baguales revoleando las boleadoras. En la guerra las usaban para voltear caballos enemigos en plena carga.',
+  arreo:'La hacienda era la riqueza del campo y también un arma: las montoneras arreaban tropillas y vacadas para abastecerse y para desordenar al enemigo.',
   boleadoras:'Piedras forradas en cuero y unidas por tientos. Eran un arma de caza de los pueblos originarios que adoptaron los gauchos.',
   descarga:'Las tropas disparaban todas juntas a la orden del oficial, porque un tiro solo de fusil de chispa casi nunca acertaba.',
   barril:'La pólvora negra se guardaba y transportaba en barriles. Un polvorín bien ubicado podía decidir un combate.',
@@ -572,7 +582,7 @@ const COMMANDERS={
   guemes:{name:'Martín Miguel de Güemes',short:'Güemes',
     pas:'Gauchos y montoneras 20% más rápidos.',ord:'Guerra de recursos',ordShort:'Guerra de\nrecursos',dur:6,
     ordDesc:'6 s: el rival junta pertrechos a la mitad de velocidad.',
-    deck:['montoneras','blandengues','baqueano','chasqui','boleadoras','barril','juana','tambor'],mech:'fast',
+    deck:['montoneras','blandengues','baqueano','chasqui','boleadores','arreo','juana','tambor'],mech:'fast',
     look:{poncho:['#9b2f22','#9b2f22'],hat:'gaucho',weapon:'saber',mount:'#5a3a22'}}
 };
 
@@ -590,7 +600,7 @@ Object.assign(COMMANDERS,{
     look:{uniform:true,hat:'bicorne',weapon:'saber',mount:'#4b3220'}}
 });
 /* quién se esconde en el pastizal y cuánto aguanta el miedo (menos = más firme) */
-['chasqui','baqueano','blandengues','montoneras','lanceros','guerrillero','juana'].forEach(k=>{if(CARDS[k])CARDS[k].hide=true});
+['chasqui','baqueano','blandengues','montoneras','lanceros','guerrillero','juana','boleadores'].forEach(k=>{if(CARDS[k])CARDS[k].hide=true});
 Object.entries({patricios:.6,pardos:.75,granaderos:.7,husares:.85,cazadores:.9,milicianos:1.3,montoneras:1.2,chasqui:1.2,lanceros:.95,tambor:.8}).forEach(([k,v])=>{if(CARDS[k])CARDS[k].brave=v});
 ['chasqui','baqueano','blandengues','montoneras','lanceros','guerrillero'].forEach(k=>{if(CARDS[k]&&CARDS[k].desc&&!/pastizal/.test(CARDS[k].desc))CARDS[k].desc+=' Se esconde en el pastizal.'});
 CARDS.juana.desc+=' Nunca se desbanda y sostiene la moral cerca.';CARDS.cabral.desc+=' Nunca se desbanda.';
@@ -639,7 +649,7 @@ const LEVELS=[
     diff:{regen:.82,think:1.35,hpMul:.88,spellTh:4.6,reserve:1.3,startMoral:5}},
   {id:'suipacha',war:'Guerra de la Independencia',name:'Suipacha',year:1810,place:'Alto Perú',theme:'norte',faction:'esp',pCmd:'guemes',eCmd:'cordoba',
     brief:'La primera victoria patriota. El Ejército del Norte sorprende a las tropas de Córdoba junto al río Suipacha.',
-    mod:'Córdoba no tiene orden especial.',reward:['blandengues'],
+    mod:'Córdoba no tiene orden especial.',reward:['blandengues','boleadores'],
     eDeck:['milicianos','tiradores','lanceros','chasqui','patricios','boleadoras','trinchera','pardos'],
     diff:{regen:.86,think:1.25,hpMul:.92,spellTh:4.2,reserve:1.2,startMoral:5}},
   {id:'tucuman',war:'Guerra de la Independencia',name:'Tucumán',year:1812,place:'San Miguel de Tucumán',theme:'pampa',faction:'esp',pCmd:'belgrano',eCmd:'tristan',
@@ -654,7 +664,7 @@ const LEVELS=[
     diff:{regen:.97,think:1.05,hpMul:1,spellTh:3.7,reserve:1.05,startMoral:7}},
   {id:'salta',war:'Guerra de la Independencia',name:'Salta',year:1813,place:'Campo de Castañares',theme:'norte',faction:'esp',pCmd:'belgrano',eCmd:'tristan',
     brief:'Tras Tucumán, Belgrano persigue a Tristán hasta Salta. Si cae su Comandancia, el norte queda libre.',
-    mod:'Los realistas usan más hechizos.',reward:['tambor','bateria'],
+    mod:'Los realistas usan más hechizos.',reward:['tambor','bateria','arreo'],
     eDeck:['patricios','tiradores','canon','bateria','descarga','barril','pardos','cazadores'],
     diff:{regen:1,think:1,hpMul:1,spellTh:3.4,reserve:1,startMoral:5}},
   {id:'chacabuco',war:'Guerra de la Independencia',name:'Chacabuco',year:1817,place:'Cuesta de Chacabuco, Chile',theme:'andes',faction:'esp',pCmd:'sanmartin',eCmd:'maroto',
@@ -1380,7 +1390,9 @@ function setupField(theme,lv){
   G.fires=[];G.wind=Math.random()<.5?-1:1;
   const wet={litoral:.85,pampa:.65,norte:.4,andes:.5}[theme]||.6;
   G.rainAt=Math.random()<wet?rnd(35,75):1e9;G.rain=0;G.rainLeft=0;G.flood=-1;G.floodT=0;G.wetMsgT=0;
-  G.broken={p:0,e:0};G.lastRoutLbl=0;
+  G.broken={p:0,e:0};G.lastRoutLbl=0;G.herd=[];
+  const windy={pampa:.75,litoral:.45,norte:.35,andes:.55}[theme]||.5;
+  G.pamperoAt=Math.random()<windy?rnd(25,110):1e9;G.pampero=0;G.pampLeft=0;G.missMsgT=0;
 }
 function inGrass(u){if(!G.grass)return null;for(const g of G.grass){if(g.gone>0||g.burnT>0)continue;const dx=(u.x-g.x)/g.rx,dy=(u.y-g.y)/g.ry;if(dx*dx+dy*dy<1)return g}return null}
 function updateField(dt){
@@ -1391,7 +1403,7 @@ function updateField(dt){
       if(g.burnT<=0){g.gone=25;G.decals.push({x:g.x,y:g.y,type:'scorch',r:30})}}
     else if(g.gone>0)g.gone-=dt}
   // fuego: quema a todos los que estén adentro
-  for(const f of G.fires){f.t-=dt;f.x+=G.wind*4*dt;
+  for(const f of G.fires){f.t-=dt;f.x+=G.wind*(G.pampero?16:4)*dt;
     if(Math.random()<dt*22)addPart(Math.random()<.65?'fire':'dark',f.x+rnd(-f.r,f.r)*.8,f.y+rnd(-f.r,f.r)*.5,{vx:G.wind*rnd(4,12),vy:rnd(-24,-8),life:rnd(.5,1.2),size:rnd(5,10),alpha:.8,grow:8})}
   G.fires=G.fires.filter(f=>f.t>0);
   const zones=G.fires.map(f=>({x:f.x,y:f.y,rx:f.r,ry:f.r*.6,dps:f.dps})).concat(G.grass.filter(g=>g.burnT>0).map(g=>({x:g.x,y:g.y,rx:g.rx,ry:g.ry,dps:g.dps||45})));
@@ -1409,8 +1421,43 @@ function updateField(dt){
   if(G.rain){G.rainLeft-=dt;if(G.rainLeft<10&&G.flood<0){G.flood=Math.random()<.5?0:1;G.fx.push({type:'label',x:FORDS[G.flood],y:RY-26,text:'¡El río creció!',t:0,dur:2.2,side:'n'})}
     if(G.rainLeft<=0){G.rain=0;G.floodT=6}}
   if(!G.rain&&G.flood>=0){G.floodT-=dt;if(G.floodT<=0)G.flood=-1}
-  G.wetMsgT=Math.max(0,G.wetMsgT-dt);
+  G.wetMsgT=Math.max(0,G.wetMsgT-dt);G.missMsgT=Math.max(0,(G.missMsgT||0)-dt);
+  // pampero: viento con tierra
+  if(!G.pampero&&el>=G.pamperoAt){if(G.rain)G.pamperoAt=el+12;else{G.pampero=1;G.pampLeft=16;G.pamperoAt=el+rnd(70,110);
+    G.banner={text:'¡Se viene el pampero!',sub:'Viento con tierra: se ve poco, los tiros se desvían y el fuego corre con el viento.',side:'n',t:0}}}
+  if(G.pampero){G.pampLeft-=dt;
+    if(Math.random()<dt*14)addPart('dust',G.wind>0?-8:W+8,rnd(0,H),{vx:G.wind*rnd(90,150),vy:rnd(-6,6),life:rnd(2.4,3.6),size:rnd(10,20),alpha:.22,grow:6});
+    for(const g of G.grass)if(g.burnT>0){g.spread=(g.spread||0)-dt;if(g.spread<=0){g.spread=1.4;G.fires.push({x:g.x+G.wind*(g.rx+10),y:g.y+rnd(-6,6),r:20,t:3.5,dps:g.dps||45})}}
+    if(G.pampLeft<=0)G.pampero=0}
+  updateHerd(dt);
 }
+function sightOf(){return SIGHT*(G.pampero?.6:1)}
+function windMiss(x,y){if(!G.pampero||Math.random()>.3)return false;
+  if(G.missMsgT<=0){G.missMsgT=4;G.fx.push({type:'label',x,y:y-10,text:'¡Tiro desviado!',t:0,dur:1.3,side:'n'})}return true}
+/* ---------- arreo de hacienda ---------- */
+function updateHerd(dt){if(!G.herd||!G.herd.length)return;
+  for(const c of G.herd){if(c.done)continue;c.t+=dt;c.ph+=dt*14;
+    let[px,py]=pathPoint(c,c.x+(c.tx-c.x)*.2,c.ty);const dx=px-c.x,dy=py-c.y,dd=Math.hypot(dx,dy)||1;
+    c.x+=dx/dd*c.spd*dt;c.y+=dy/dd*c.spd*dt;c.x=clamp(c.x,6,W-6);c.face=dy>0?1:-1;
+    if(Math.random()<dt*10)addPart('dust',c.x+rnd(-4,4),c.y+2,{vx:rnd(-8,8),vy:rnd(-4,1),life:.6,size:rnd(4,8),alpha:.4});
+    if(Math.random()<dt*3)SFX.hoof();
+    for(const u of G.units){if(u.dead||u.side===c.side||isAir(u)||u.deploy>0||c.hitIds.has(u.id))continue;
+      if(Math.hypot(u.x-c.x,u.y-c.y)<u.r+7){c.hitIds.add(u.id);hurt(u,c.dmg);scare(u,u.d.big?18:30);u.revealT=1.5;
+        const k=u.d.big?4:10;u.x+=rnd(-1,1)*k;u.y+=c.face*k;c.hp--;addPart('dust',u.x,u.y,{vx:rnd(-15,15),vy:rnd(-12,0),life:.6,size:6,alpha:.5})}}
+    for(const b of G.builds){if(b.dead||b.side===c.side)continue;if(Math.hypot(b.x-c.x,b.y-c.y)<b.r*.85+6){hurt(b,c.dmg*.5);c.hp=0}}
+    if(c.hp<=0){c.done=true;G.decals.push({x:c.x,y:c.y,type:'cow',t:0,rot:rnd(-1,1)});continue}
+    if((c.side==='p'&&c.y<=c.ty+4)||(c.side==='e'&&c.y>=c.ty-4)||c.t>9){c.done=true;c.safe=true;
+      const S=G.side[c.side];S.moral=Math.min(10,S.moral+.5);G.fx.push({type:'label',x:c.x,y:c.y-12,text:'+½ pertrechos',t:0,dur:1.4,side:c.side})}}
+  G.herd=G.herd.filter(c=>!c.done)}
+function drawCow(c,x,y,face,ph,dead){c.save();c.translate(x,y);if(dead){c.rotate(Math.PI/2*.9);c.globalAlpha=.7}
+  const leg=Math.sin(ph)*1.6;
+  c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(0,1,7,2.6,0,0,TAU);c.fill();
+  c.strokeStyle='#3a2a1c';c.lineWidth=1.3;c.beginPath();for(const lx of[-4,4]){c.moveTo(lx,-2);c.lineTo(lx+leg,1);c.moveTo(lx+1,-2);c.lineTo(lx+1-leg,1)}c.stroke();
+  c.fillStyle='#7a4a26';c.beginPath();c.ellipse(0,-5,6.5,3.6,0,0,TAU);c.fill();
+  c.fillStyle='#f0e6d4';c.beginPath();c.ellipse(-2,-6,2.4,1.6,.4,0,TAU);c.fill();c.beginPath();c.ellipse(3,-4.5,1.6,1.2,0,0,TAU);c.fill();
+  const hy=face>0?-3:-7;c.fillStyle='#5e3a1e';c.beginPath();c.ellipse(0,hy+(face>0?2:-1),2.6,2.4,0,0,TAU);c.fill();
+  c.strokeStyle='#efe6cf';c.lineWidth=.9;c.beginPath();c.moveTo(-2,hy-1+(face>0?2:-1));c.quadraticCurveTo(-4.5,hy-3,-4,hy-4.5);c.moveTo(2,hy-1+(face>0?2:-1));c.quadraticCurveTo(4.5,hy-3,4,hy-4.5);c.stroke();
+  c.restore()}
 function onFlood(u){return G.flood>=0&&Math.abs(u.x-FORDS[G.flood])<FW/2+4&&u.y>RT-10&&u.y<RB+10}
 function wetMisfire(x,y){if(!G.rain||Math.random()>.4)return false;addPart('smoke',x,y,{vx:rnd(-3,3),vy:-5,life:.7,size:3,alpha:.5,grow:4});
   if(G.wetMsgT<=0){G.wetMsgT=4;G.fx.push({type:'label',x,y:y-10,text:'¡Pólvora mojada!',t:0,dur:1.4,side:'n'})}return true}
@@ -1497,6 +1544,12 @@ function castSpell(side,id,x,y){
   const sm=lvMul(side==='p'?cardLv(id):(G.eLvl||1));
   const from=G.builds.find(b=>b.side===side&&b.kind==='cmd')||{x:180,y:side==='p'?545:58};
   if(id==='boleadoras'){SFX.whoosh();G.fx.push({type:'bolas',x0:from.x,y0:from.y-10,x,y,t:0,dur:.55,side,dmg:CARDS.boleadoras.dmg*sm})}
+  else if(id==='arreo'){
+    SFX.charge();const dir=side==='p'?-1:1,sy=side==='p'?Math.max(y,RB+30):Math.min(y,RT-30);
+    for(let i=0;i<6;i++){const c={side,x:clamp(x+((i%3)-1)*9+rnd(-2,2),10,W-10),y:sy-dir*(Math.floor(i/3)*10)+rnd(-2,2),r:6,
+      tx:x,ty:side==='p'?40:H-40,spd:66+rnd(-4,4),dmg:CARDS.arreo.dmg*sm,hp:3,hitIds:new Set(),t:0,ph:rnd(0,6),face:dir};G.herd.push(c)}
+    G.fx.push({type:'label',x,y:sy-24,text:'¡Arreo!',t:0,dur:1.4,side});
+  }
   else if(id==='barril'){SFX.whoosh();G.proj.push({type:'barrel',x0:from.x,y0:from.y-10,x1:x,y1:y,t:0,dur:.9,side,arc:70,dmg:CARDS.barril.dmg*sm})}
   else if(id==='descarga'){
     SFX.volley();
@@ -1604,10 +1657,10 @@ function canHitAir(d){return!!(d&&d.ranged&&!d.groundOnly&&d.proj!=='ball')}
 function isAir(t){return!!(t&&t.d&&t.d.air)}
 function edgeDist(u,o){return Math.hypot(o.x-u.x,o.y-u.y)-(o.r||0)}
 function findTarget(u){
-  const opp=enemyOf(u.side);let best=null,bd=SIGHT;
+  const opp=enemyOf(u.side);let best=null,bd=sightOf();
   if(!u.d.bOnly){const air=canHitAir(u.d);
     for(const o of G.units)if(o.side===opp&&!o.dead&&o.deploy<=0&&!o.hidden&&(!isAir(o)||air)){const d=edgeDist(u,o);if(d<bd){bd=d;best=o}}}
-  if(!u.d.air&&!u.d.bOnly&&G.postas)for(const ps of G.postas)if(ps.owner!==u.side){const d=Math.hypot(ps.x-u.x,ps.y-u.y);if(d<SIGHT*.8&&d<bd){bd=d;best=ps}}
+  if(!u.d.air&&!u.d.bOnly&&G.postas)for(const ps of G.postas)if(ps.owner!==u.side){const d=Math.hypot(ps.x-u.x,ps.y-u.y);if(d<sightOf()*.8&&d<bd){bd=d;best=ps}}
   if(!u.d.groundOnly||true){
     for(const b of G.builds)if(b.side===opp&&!b.dead){const d=edgeDist(u,b);if(d<bd&&!(u.d.groundOnly&&false)){bd=d;best=b}}}
   if(u.d.groundOnly&&best&&!best.d){ // la metralla no le tira a edificios: solo avanza hacia ellos
@@ -1712,6 +1765,7 @@ function updateUnits(dt){
       if(mySide.mech==='fast'&&u.d.tag==='gaucho')spd*=1.2;
       if(bandera)spd*=1.3;
       if(onFlood(u))spd*=.45;
+      if(u.slowT>0){u.slowT-=dt;spd*=.5}
       let px=t.x,py=t.y;if(!u.d.air){[px,py]=pathPoint(u,t.x,t.y);[px,py]=avoidBuildings(u,px,py,t)}
       const dx=px-u.x,dy=py-u.y,dd=Math.hypot(dx,dy)||1;
       u.x+=dx/dd*spd*dt;u.y+=dy/dd*spd*dt;u.moving=true;if(u.d.cav)SFX.hoof();u.phase+=dt*spd*.22;
@@ -1749,6 +1803,8 @@ function attack(u,t){
     SFX.cannon();
     G.proj.push({type:'ball',x0:u.x,y0:u.y+u.face*12,x1:t.x,y1:t.y-6,t:0,dur:Math.max(.35,Math.hypot(t.x-u.x,t.y-u.y)/BALL_SPEED),dmg,side:u.side,target:t,arc:22});
     muzzle(u.x,u.y+u.face*14,u.face,true);
+  }else if(u.d.proj==='bolas'){
+    SFX.whoosh();G.fx.push({type:'bolas',x0:u.x,y0:u.y-12,x:t.x,y:t.y,t:0,dur:.42,side:u.side,dmg,target:t,single:true});
   }else if(u.d.air){
     G.fx.push({type:'bomb',x:t.x+rnd(-4,4),y:t.y-4,alt:ALT,t:0,dur:.45,dmg,target:t,side:u.side});SFX.whoosh();
   }else if(u.d.proj==='grape'){
@@ -1757,7 +1813,7 @@ function attack(u,t){
     for(const o of G.units)if(o.side!==u.side&&!o.dead&&!isAir(o)&&o.deploy<=0&&Math.hypot(o.x-t.x,o.y-t.y)<u.d.splash+o.r){hurt(o,dmg,u);scare(o,10)}
     for(let i=0;i<6;i++)addPart('dust',t.x+rnd(-14,14),t.y+rnd(-6,6),{vx:rnd(-12,12),vy:rnd(-8,0),life:.6,size:rnd(4,7),alpha:.55});
   }else if(u.d.ranged){
-    const mx=u.x+3.6,my=u.y-9+u.face*7-(u.P.mount?6:0);if(wetMisfire(mx,my))return;muzzle(mx,my,u.face,false);SFX.musket();
+    const mx=u.x+3.6,my=u.y-9+u.face*7-(u.P.mount?6:0);if(wetMisfire(mx,my))return;if(windMiss(mx,my)){muzzle(mx,my,u.face,false);SFX.musket();G.fx.push({type:'tracer',x0:mx,y0:my,x1:t.x+G.wind*rnd(16,30),y1:t.y-6+rnd(-10,10),t:0,dur:.07});return}muzzle(mx,my,u.face,false);SFX.musket();
     G.fx.push({type:'tracer',x0:mx,y0:my,x1:t.x+rnd(-2,2),y1:t.y-(isAir(t)?ALT+4:6)+rnd(-2,2),t:0,dur:.07});
     hurt(t,dmg,u);addPart('dust',t.x+rnd(-3,3),t.y-rnd(0,6),{life:.35,size:3,alpha:.6,grow:6});
   }else{
@@ -1775,7 +1831,7 @@ function buildingShoot(b,dt){
   const dmg=b.kind==='bateria'?CARDS.bateria.dmg*lvMul(b.lv):b.dmg;
   b.cd=b.kind==='bateria'?CARDS.bateria.hs:b.hs;b.flash=.15;
   const mx=b.kind==='fort'?b.x+5:b.kind==='bateria'?b.x+rnd(-8,8):b.x+rnd(-18,18),my=b.kind==='fort'?b.y-41:b.kind==='bateria'?b.y-8:b.y-2;
-  if(wetMisfire(mx,my))return;
+  if(wetMisfire(mx,my)||windMiss(mx,my))return;
   muzzle(mx,my,b.side==='p'?-1:1,b.kind==='cmd');SFX.musket();
   G.fx.push({type:'tracer',x0:mx,y0:my,x1:best.x,y1:best.y-(isAir(best)?ALT+4:6),t:0,dur:.07});
   hurt(best,dmg);
@@ -1813,7 +1869,12 @@ function updateProj(dt){
 }
 function updateFx(dt){
   for(const f of G.fx){f.t+=dt;
-    if(f.type==='bolas'&&!f.hit&&f.t>=f.dur){f.hit=true;
+    if(f.type==='bolas'&&f.single&&!f.hit&&f.t>=f.dur){f.hit=true;const t=f.target;
+      if(t&&!t.dead&&t.d){const S=G.side[t.side],imm=S.mech==='def'&&S.orderT>0;
+        if(t.d.cav&&!t.d.legend&&!imm){t.stun=Math.max(t.stun,2);scare(t,12);G.fx.push({type:'label',x:t.x,y:t.y-26,text:'¡Trabado!',t:0,dur:1,side:f.side})}
+        else t.slowT=1.6;hurt(t,f.dmg)}else if(t&&!t.dead)hurt(t,f.dmg*.5);
+      for(let i=0;i<3;i++)addPart('dust',f.x+rnd(-4,4),f.y,{vx:rnd(-8,8),vy:rnd(-5,0),life:.5,size:5,alpha:.5})}
+    if(f.type==='bolas'&&!f.single&&!f.hit&&f.t>=f.dur){f.hit=true;
       for(const u of G.units)if(u.side!==f.side&&!u.dead&&!isAir(u)&&Math.hypot(u.x-f.x,u.y-f.y)<CARDS.boleadoras.radius+u.r){
         const S=G.side[u.side];if(!(S.mech==='def'&&S.orderT>0)){u.stun=2.5}hurt(u,f.dmg||CARDS.boleadoras.dmg)}
       G.fx.push({type:'ring',x:f.x,y:f.y,r:CARDS.boleadoras.radius,t:0,dur:.45,color:'rgba(220,200,150,'});
@@ -1862,6 +1923,8 @@ function aiThink(dt){
     const sp=spells.find(c=>c.id==='barril')||spells.find(c=>c.id==='descarga')||spells.find(c=>c.id==='boleadoras'&&best.y<220);
     if(sp){playCard('e',sp.i,best.x,best.y);return}
   }
+  const ar=spells.find(c=>c.id==='arreo');
+  if(ar){for(const fx of FORDS){const col=G.units.filter(u=>u.side==='p'&&!u.dead&&!isAir(u)&&Math.abs(u.x-fx)<40&&u.y<RB+90).length;if(col>=3&&validPos('e',ar.id,fx,150)){playCard('e',ar.i,fx,150);return}}}
   const qm=spells.find(c=>c.id==='quema');
   if(qm&&G.grass){const g=G.grass.find(g=>g.gone<=0&&g.burnT<=0&&g.y<RY&&G.units.filter(u=>u.side==='p'&&!u.dead&&Math.hypot((u.x-g.x)/g.rx,(u.y-g.y)/g.ry)<1).length>=2);if(g){playCard('e',qm.i,g.x,g.y);return}}
   const routing=G.units.filter(u=>u.side==='e'&&u.rout>0).length;
@@ -1933,7 +1996,7 @@ function update(dt){
   if(G.phase!=='over'){updateField(dt);updateUnits(dt);updateBuilds(dt);updateProj(dt)}
   else{for(const u of G.units)u.moving=false}
   updateFx(dt);updateParts(dt);
-  for(const d of G.decals)if(d.type==='body')d.t+=dt;
+  for(const d of G.decals)if(d.type==='body'||d.type==='cow')d.t+=dt;
 }
 
 function render(){
@@ -1965,8 +2028,10 @@ function render(){
   if(G.grass)for(const g of G.grass){if(g.gone>0&&g.burnT<=0)continue;const gr=ctx.createRadialGradient(g.x,g.y,2,g.x,g.y,g.rx);
     gr.addColorStop(0,g.burnT>0?'rgba(70,40,18,.55)':'rgba(92,96,40,.55)');gr.addColorStop(1,'rgba(92,96,40,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.ellipse(g.x,g.y,g.rx,g.ry,0,0,TAU);ctx.fill()}
   if(G.postas)for(const ps of G.postas)drawPosta(ctx,ps,t);
+  for(const d of G.decals)if(d.type==='cow'&&d.t<14){ctx.save();ctx.globalAlpha=Math.max(0,1-d.t/14);drawCow(ctx,d.x,d.y,1,0,true);ctx.restore()}
+  if(G.herd)for(const c of G.herd)drawCow(ctx,c.x,c.y,c.face,c.ph,false);
   // calcomanías: quemaduras y caídos
-  for(const d of G.decals){
+  for(const d of G.decals){if(d.type==='cow')continue;
     if(d.type==='scorch'){const g=ctx.createRadialGradient(d.x,d.y,2,d.x,d.y,d.r);g.addColorStop(0,'rgba(20,14,8,.55)');g.addColorStop(1,'rgba(20,14,8,0)');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(d.x,d.y,d.r,d.r*.6,0,0,TAU);ctx.fill()}
     else{const a=Math.max(0,1-d.t/14);if(a<=0)continue;ctx.save();ctx.globalAlpha=.75*a;ctx.translate(d.x,d.y);ctx.rotate(Math.PI/2*(d.rot>0?1:-1)*.9);
       ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(0,0,7,3,0,0,TAU);ctx.fill();
@@ -2025,6 +2090,9 @@ function render(){
   // lluvia
   if(G.rain){ctx.save();ctx.fillStyle='rgba(30,40,50,.18)';ctx.fillRect(0,0,W,H);ctx.strokeStyle='rgba(210,225,235,.45)';ctx.lineWidth=.6;ctx.beginPath();
     for(let i=0;i<140;i++){const x=(i*37.7+t*40*G.wind)%(W+40)-20,y=(i*91.3+t*420)%(H+40)-20;ctx.moveTo(x,y);ctx.lineTo(x-2*G.wind,y+9)}ctx.stroke();ctx.restore()}
+  if(G.pampero){const a=Math.min(1,G.pampLeft/2,(16-G.pampLeft)/2);ctx.save();ctx.globalAlpha=Math.max(0,a);ctx.fillStyle='rgba(176,140,90,.28)';ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle='rgba(235,215,175,.35)';ctx.lineWidth=.8;ctx.beginPath();
+    for(let i=0;i<60;i++){const x=((i*53.1+t*260*G.wind)%(W+80)+W+80)%(W+80)-40,y=(i*97.7)%H;ctx.moveTo(x,y);ctx.lineTo(x-G.wind*16,y+1)}ctx.stroke();ctx.restore()}
   // estandarte de orden
   if(G.banner){const b=G.banner,end=b.sub?3.8:2.2,a=Math.min(1,b.t*4)*Math.min(1,(end-b.t)*3);ctx.save();ctx.globalAlpha=Math.max(0,a);
     ctx.textAlign='center';let lines=[];
@@ -2193,6 +2261,9 @@ function cardArt(id,w,h){
     else if(id==='quema'){for(let i=0;i<70;i++){const bx=ix+R()*iw,by=iy+ih*.55+R()*ih*.42,l=(6+R()*10)*u;g.strokeStyle=R()<.5?'#8a7a34':'#5a4a1e';g.lineWidth=1*u;g.beginPath();g.moveTo(bx,by);g.lineTo(bx+(R()-.5)*4*u,by-l);g.stroke()}
       for(let i=0;i<9;i++){const z=(14+R()*22)*u;g.globalAlpha=.9;g.drawImage(SPR.fire,ix+iw*.15+R()*iw*.7-z/2,iy+ih*.45+R()*ih*.35-z/2,z,z)}
       for(let i=0;i<6;i++){const z=(18+R()*20)*u;g.globalAlpha=.55;g.drawImage(SPR.dark,ix+iw*.2+R()*iw*.6-z/2,iy+ih*.1+R()*ih*.35-z/2,z,z)}g.globalAlpha=1}
+    else if(id==='arreo'){const k=ih/26;g.save();g.translate(cx,iy+ih*.5);g.scale(k,k);
+      for(const[ox,oy,ph] of [[-7,-5,.5],[6,-6,2],[0,3,1.2],[-9,6,3],[9,5,0]]){drawCow(g,ox,oy+6,1,ph,false)}g.restore();
+      for(let i=0;i<10;i++){const z=(10+R()*14)*u;g.globalAlpha=.35;g.drawImage(SPR.dark,ix+R()*iw-z/2,iy+ih*.8+R()*ih*.15-z/2,z,z)}g.globalAlpha=1}
     else if(id==='bateria'){const k=iw/40;g.save();g.scale(k,k);drawBateria(g,{x:cx/k,y:(iy+ih*.8)/k,side:'p',flash:0},0);g.restore()}
     else if(id==='pulperia'){const k=ih/28;g.save();g.scale(k,k);drawPulperia(g,{x:cx/k,y:(iy+ih*.85)/k},0);g.restore()}
   }
