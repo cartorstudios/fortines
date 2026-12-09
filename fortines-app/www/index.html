@@ -2131,11 +2131,17 @@ function render(){
   // vista previa del despliegue
   if(selected!==null&&hover&&G.phase!=='over'){
     const id=G.side.p.hand[selected],d=CARDS[id];const hv=hover;hover=clampDeploy('p',id,hv.x,hv.y);const ok=validPos('p',id,hover.x,hover.y)&&G.side.p.moral>=costOf('p',id);
-    ctx.save();ctx.globalAlpha=.55;
+    ctx.save();ctx.globalAlpha=d.type==='spell'?.55:.72;
     if(d.type==='spell'){ctx.strokeStyle=ok?'rgba(250,240,210,.9)':'rgba(240,120,100,.9)';ctx.fillStyle=ok?'rgba(250,240,210,.15)':'rgba(240,120,100,.15)';
       ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(hover.x,hover.y,d.radius,d.radius*.8,0,0,TAU);ctx.fill();ctx.stroke()}
     else if(d.type==='build'){drawBuilding(ctx,{kind:id,side:'p',x:hover.x,y:hover.y,r:d.r,hp:1,maxHp:1},t)}
     else{const F=id==='juana'?[[0,0],[-9,6],[9,6]]:formation(d.count);F.forEach(([dx,dy],i)=>{
+      const cid=id==='juana'&&i>0?'guerrillero':id,ak='u_'+cid+'_p';
+      if(UMETA[cid]&&artReady(ak)){const fu={card:cid,side:'p',d:CARDS[cid],face:-1,moving:false,atkT:0,hv:0,hitT:0,phase:0};
+        const x=hover.x+dx*US,y=hover.y+dy*US,sz=uSize(fu),wide=UMETA[cid].kind!=='foot';
+        if(d.air){drawUnitArt(ctx,fu,t,ART.img[ak],x,y-ALT+16,1,.7);ctx.fillStyle='rgba(18,14,6,.3)';ctx.beginPath();ctx.ellipse(x,y,sz*.16,sz*.06,0,0,TAU);ctx.fill();return}
+        ctx.strokeStyle=ok?'rgba(110,190,255,.95)':'rgba(240,110,90,.95)';ctx.lineWidth=1.3;ctx.beginPath();ctx.ellipse(x,y,wide?sz*.19:sz*.15,wide?sz*.075:sz*.06,0,0,TAU);ctx.stroke();
+        drawUnitArt(ctx,fu,t,ART.img[ak],x,y,1,.7);return}
       const P=lookFor(id==='juana'&&i>0?CARDS.guerrillero:d,'p',.4);if(d.air){ctx.save();ctx.translate(hover.x,hover.y-ALT);ctx.scale(US,US);drawBalloon(ctx,0,0,P,t*3,1,false);ctx.restore()}else drawFigure(ctx,hover.x+dx*US,hover.y+dy*US,(d.big?1.2:1)*US,P,{facing:-1,cannon:!!d.look.cannon})});
       if(d.range>40){ctx.strokeStyle='rgba(250,240,210,.6)';ctx.setLineDash([3,3]);ctx.beginPath();ctx.arc(hover.x,hover.y,d.range,0,TAU);ctx.stroke();ctx.setLineDash([])}}
     if(!ok){ctx.globalAlpha=.9;ctx.strokeStyle='#e0604a';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(hover.x-6,hover.y-6);ctx.lineTo(hover.x+6,hover.y+6);ctx.moveTo(hover.x+6,hover.y-6);ctx.lineTo(hover.x-6,hover.y+6);ctx.stroke()}
