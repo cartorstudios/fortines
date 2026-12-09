@@ -506,8 +506,8 @@ const CARDS={
     look:{uniform:true,hat:'shako',weapon:'musket',coat:['#24331f','#4a4a2a'],trimC:['#9a2a22','#e8c45a'],plumeC:['#1a1a1a','#e8dfc6'],pantsC:['#3a3a2a','#d8d0bc'],beltC:'#2a1f14'},desc:'Tirador de élite: disparo lento pero muy fuerte, desde muy lejos. Le pega al Globo.'},
   husares:{name:'Húsares de Pueyrredón',short:'Húsares',type:'troop',rar:'Épica',cost:5,count:2,hp:520,dmg:90,hs:1.1,spd:62,range:80,r:8,cav:true,ranged:true,
     look:{mount:'#6b4a2a',uniform:true,hat:'tallshako',weapon:'musket',coat:['#7a1f22','#1f3a5a'],trimC:['#e8c45a','#e8c45a'],beltC:'#e8c45a',plumeC:['#f2efe6','#c7372b'],pantsC:'#e8dfc8'},desc:'2 jinetes con carabina: disparan montados, a distancia. Le pegan al Globo.'},
-  metralla:{name:'Cañón de metralla',short:'Metralla',type:'troop',rar:'Épica',cost:5,count:1,hp:600,dmg:150,hs:2.4,spd:22,range:92,r:9,ranged:true,proj:'grape',splash:30,groundOnly:true,
-    look:{cannon:true,grape:true},desc:'Dispara metralla contra tropas: daño en área. No le pega a edificios ni al Globo.'},
+  metralla:{name:'Cañón de metralla',short:'C. de metralla',type:'troop',rar:'Épica',cost:5,count:1,hp:600,dmg:115,hs:2.4,spd:22,range:92,r:9,ranged:true,proj:'grape',splash:30,groundOnly:true,
+    look:{cannon:true,grape:true},desc:'Cañón que dispara una lata de balas, como una escopeta gigante: barre a todas las tropas que tenga adelante en abanico. No le pega a edificios ni al Globo.'},
   quema:{name:'Quema de pastizal',short:'Quema',type:'spell',rar:'Común',cost:3,radius:30,dmg:45,desc:'Prende fuego el pastizal o la zona que elijas: quema a todos los que estén adentro, de los dos bandos, y saca a los escondidos.'},
   bateria:{name:'Batería',type:'build',rar:'Rara',cost:4,hp:800,life:35,r:13,range:105,dmg:70,hs:1.0,desc:'Parapeto con tiradores: dispara a tropas y globos durante 35 s.'},
   globo:{name:'Globo aerostático',short:'Globo',type:'troop',rar:'Épica',cost:5,count:1,hp:950,dmg:420,hs:2.6,spd:30,range:3,r:9,air:true,bOnly:true,
@@ -1769,25 +1769,30 @@ function lurkStep(u,dt){
   let e=null,ed=1e9;
   for(const o of G.units){if(o.dead||o.side===u.side||o.deploy>0||o.hidden||isAir(o))continue;
     const d=Math.hypot(o.x-u.x,o.y-u.y);if(d<ed){ed=d;e=o}}
-  if(!e||ed>150){if(u.lurk>0){u.lurk=0}u.goHide=null;return false}
+  if(!e||ed>150){u.lurk=0;u.goHide=null;u.hideT=0;return false}
+  // solo se esconden de tropas que avanzan hacia ellos (no de cañones o tiradores quietos)
+  const comes=e.moving&&!(e.atkT>0);
+  if(!u.lurk&&!comes&&ed>Math.max(u.d.range+u.r+e.r+6,34)){u.goHide=null;u.hideT=0;return false}
   const amb=Math.max(u.d.range+u.r+e.r+6,34);
   if(ed<=amb){u.lurk=0;u.goHide=null;u.target=e;u.locked=false;return false} // ¡ahora!
   const g=inGrass(u);
   if(g){
     if(!u.lurk)G.fx.push({type:'label',x:u.x,y:u.y-24,text:'Al acecho…',t:0,dur:1.1,side:u.side});
-    u.lurk=(u.lurk||0)+dt;u.goHide=null;
+    u.lurk=(u.lurk||0)+dt;u.goHide=null;u.hideT=0;
     // si el que esperan no se acerca (un tirador que dispara quieto), salen a buscarlo
     if(u.lurkE!==e){u.lurkE=e;u.lurkD=ed;u.lurkStill=0}
     if(ed<u.lurkD-1.5){u.lurkD=ed;u.lurkStill=0}else u.lurkStill+=dt;
     const shooter=e.d.ranged||e.d.range>40||e.atkT>0;
-    if(u.lurkStill>(shooter?1.2:3)||u.lurk>10){u.lurk=0;u.lurkCD=6;u.target=e;u.locked=false;u.lurkE=null;
+    if(u.lurkStill>(shooter?1.2:3)||u.lurk>8){u.lurk=0;u.lurkCD=6;u.target=e;u.locked=false;u.lurkE=null;
       G.fx.push({type:'label',x:u.x,y:u.y-24,text:'¡A la carga!',t:0,dur:1,side:u.side});return false}
     u.moving=false;if(Math.abs(e.y-u.y)>2)u.face=e.y>u.y?1:-1;return true}
   // buscar pasto cerca para esconderse
   let best=null,bd=70;
-  for(const q of G.grass||[]){if(q.gone>0||q.burnT>0)continue;
+  for(const q of G.grass||[]){if(q.gone>0||q.burnT>0)continue;if((q.y<RY)!==(u.y<RY))continue; // no cruzan el río para esconderse
     const d=Math.hypot(q.x-u.x,q.y-u.y);if(d<bd&&Math.hypot(q.x-e.x,q.y-e.y)>amb+10){bd=d;best=q}}
-  if(!best){u.goHide=null;return false}
+  if(!best){u.goHide=null;u.hideT=0;return false}
+  // si no logran meterse al pasto en un rato (empujados, tapados), desisten
+  u.hideT=(u.hideT||0)+dt;if(u.hideT>2.5){u.goHide=null;u.hideT=0;u.lurkCD=8;return false}
   u.goHide=best;
   let[px,py]=pathPoint(u,best.x,best.y);[px,py]=avoidBuildings(u,px,py,null);
   const dx=px-u.x,dy=py-u.y,dd=Math.hypot(dx,dy)||1,sp=u.d.spd*SPEED*1.1*(onFlood(u)?.45:1);
@@ -1882,9 +1887,13 @@ function attack(u,t){
     G.fx.push({type:'bomb',x:t.x+rnd(-4,4),y:t.y-4,alt:ALT,t:0,dur:.45,dmg,target:t,side:u.side});SFX.whoosh();
   }else if(u.d.proj==='grape'){
     SFX.cannon();muzzle(u.x,u.y+u.face*14,u.face,true);
-    for(let i=0;i<6;i++)G.fx.push({type:'tracer',x0:u.x,y0:u.y+u.face*12,x1:t.x+rnd(-18,18),y1:t.y-4+rnd(-10,10),t:0,dur:.12});
-    for(const o of G.units)if(o.side!==u.side&&!o.dead&&!isAir(o)&&o.deploy<=0&&Math.hypot(o.x-t.x,o.y-t.y)<u.d.splash+o.r){hurt(o,dmg,u);scare(o,10)}
-    for(let i=0;i<6;i++)addPart('dust',t.x+rnd(-14,14),t.y+rnd(-6,6),{vx:rnd(-12,12),vy:rnd(-8,0),life:.6,size:rnd(4,7),alpha:.55});
+    // metralla: abanico de balas que barre todo lo que tiene adelante
+    const ox=u.x,oy=u.y+u.face*12,ang=Math.atan2(t.y-oy,t.x-ox),reach=u.d.range+26,half=.42;
+    for(let i=0;i<16;i++){const a=ang+rnd(-half,half),L=reach*rnd(.55,1);G.fx.push({type:'tracer',x0:ox,y0:oy,x1:ox+Math.cos(a)*L,y1:oy+Math.sin(a)*L,t:0,dur:.16+rnd(0,.08)})}
+    for(let i=0;i<8;i++)addPart('smoke',ox+Math.cos(ang)*8,oy+Math.sin(ang)*8,{vx:Math.cos(ang+rnd(-.5,.5))*rnd(20,45),vy:Math.sin(ang+rnd(-.5,.5))*rnd(20,45),life:rnd(.6,1.1),size:rnd(4,7),alpha:.5,grow:8});
+    let hits=0;for(const o of G.units){if(o.side===u.side||o.dead||isAir(o)||o.deploy>0)continue;const dx=o.x-ox,dy=o.y-oy,d=Math.hypot(dx,dy);if(d>reach+o.r)continue;
+      let da=Math.abs(Math.atan2(dy,dx)-ang);if(da>Math.PI)da=TAU-da;if(da>half+o.r/Math.max(d,1))continue;
+      hurt(o,dmg*(d<reach*.5?1:.75),u);scare(o,12);hits++;for(let k=0;k<3;k++)addPart('dust',o.x+rnd(-5,5),o.y+rnd(-3,3),{vx:rnd(-10,10),vy:rnd(-8,0),life:.5,size:rnd(3,5),alpha:.5})}
   }else if(u.d.ranged){
     const mx=u.x+3.6,my=u.y-9+u.face*7-(u.P.mount?6:0);if(wetMisfire(mx,my))return;if(windMiss(mx,my)){muzzle(mx,my,u.face,false);SFX.musket();G.fx.push({type:'tracer',x0:mx,y0:my,x1:t.x+G.wind*rnd(16,30),y1:t.y-6+rnd(-10,10),t:0,dur:.07});return}muzzle(mx,my,u.face,false);SFX.musket();
     G.fx.push({type:'tracer',x0:mx,y0:my,x1:t.x+rnd(-2,2),y1:t.y-(isAir(t)?ALT+4:6)+rnd(-2,2),t:0,dur:.07});
