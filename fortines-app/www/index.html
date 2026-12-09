@@ -352,7 +352,7 @@ body{background:var(--bg);color:var(--parch);font-family:var(--f-body);overflow:
           <p><b>Pertrechos.</b> Son los recursos para jugar cartas: la barra azul de abajo, de 0 a 10. Arranca en 5 y se va llenando sola. En el último minuto se llena al doble de rápido. Cada carta cuesta lo que marca su sello rojo.</p>
           <p><b>Las postas.</b> En el medio de cada mitad del campo hay una posta con su bandera. Cada posta que tenés te da 25% más de pertrechos. Para tomar la del rival, llevá tropas y quedate al lado sin enemigos cerca hasta que se complete el círculo. Si te sacan la tuya, te quedás corto de recursos.</p>
           <p><b>La moral de las tropas.</b> Cada tropa tiene una barrita amarilla de moral, debajo de la vida. Baja cuando recibe daño, cuando ven caer compañeros, con las cargas de caballería y con las explosiones. Si llega a cero, la tropa <b>se desbanda</b>: levanta un trapo blanco y huye hacia su lado unos segundos antes de volver. Los próceres (Juana Azurduy, Sargento Cabral) y el Tambor sostienen la moral de los que están cerca, y la Arenga reagrupa a los que huyen. Patricios y Granaderos aguantan más; Milicianos y Montoneras se asustan rápido.</p>
-          <p><b>El pastizal.</b> Hay cuatro manchas de pasto alto cerca de los puentes. Los gauchos (Chasqui, Baqueano, Blandengues, Montoneras, Lanceros, Juana y sus guerrilleros) se esconden ahí: el rival no los ve ni les puede tirar. Si atacan desde el pasto hacen una <b>emboscada</b>: pegan 50% más y asustan al enemigo.</p>
+          <p><b>El pastizal.</b> Hay cuatro manchas de pasto alto cerca de los puentes. Los gauchos (Chasqui, Baqueano, Blandengues, Montoneras, Lanceros, Juana y sus guerrilleros) se esconden ahí: el rival no los ve ni les puede tirar. Si ven venir al enemigo de lejos, se meten solos en el pasto más cercano, se quedan <b>al acecho</b> y esperan a tenerlo encima para saltar: la <b>emboscada</b> pega 50% más y asusta al enemigo. Si nadie se acerca en un rato, se cansan y siguen avanzando.</p>
           <p><b>La quema.</b> La carta Quema de pastizal prende fuego el pasto o la zona que elijas. El fuego quema a todos los que estén adentro, también a los tuyos, y saca a los escondidos. El pasto quemado tarda en volver a crecer.</p>
           <p><b>La lluvia y el río.</b> A veces se larga a llover: la pólvora se moja y los tiradores, los fortines y los cañones fallan más. Si llueve un rato, el río crece en uno de los puentes y las tropas lo cruzan muy despacio.</p>
           <p><b>Desplegar.</b> Tocá una carta y después tu mitad del campo, o arrastrala. Las tropas y estructuras van solo en tu zona. Los hechizos y el Baqueano van a cualquier lado.</p>
@@ -1642,6 +1642,32 @@ function avoidBuildings(u,px,py,t){
   const off=clear+5;
   return[b.x+ny*sd*off+nx*4,b.y-nx*sd*off+ny*4];
 }
+// Acecho en el pastizal: si ven al enemigo de lejos, se meten al pasto, esperan y emboscan
+function lurkStep(u,dt){
+  u.lurkCD=Math.max(0,(u.lurkCD||0)-dt);
+  if(u.lurkCD>0||isAir(u)||(u.locked&&u.target&&!u.target.dead))return false;
+  let e=null,ed=1e9;
+  for(const o of G.units){if(o.dead||o.side===u.side||o.deploy>0||o.hidden||isAir(o))continue;
+    const d=Math.hypot(o.x-u.x,o.y-u.y);if(d<ed){ed=d;e=o}}
+  if(!e||ed>150){if(u.lurk>0){u.lurk=0}u.goHide=null;return false}
+  const amb=Math.max(u.d.range+u.r+e.r+6,34);
+  if(ed<=amb){u.lurk=0;u.goHide=null;u.target=e;u.locked=false;return false} // ¡ahora!
+  const g=inGrass(u);
+  if(g){
+    if(!u.lurk)G.fx.push({type:'label',x:u.x,y:u.y-24,text:'Al acecho…',t:0,dur:1.1,side:u.side});
+    u.lurk=(u.lurk||0)+dt;u.goHide=null;
+    if(u.lurk>10){u.lurk=0;u.lurkCD=6;return false} // se cansan de esperar
+    u.moving=false;if(Math.abs(e.y-u.y)>2)u.face=e.y>u.y?1:-1;return true}
+  // buscar pasto cerca para esconderse
+  let best=null,bd=70;
+  for(const q of G.grass||[]){if(q.gone>0||q.burnT>0)continue;
+    const d=Math.hypot(q.x-u.x,q.y-u.y);if(d<bd&&Math.hypot(q.x-e.x,q.y-e.y)>amb+10){bd=d;best=q}}
+  if(!best){u.goHide=null;return false}
+  u.goHide=best;
+  let[px,py]=pathPoint(u,best.x,best.y);[px,py]=avoidBuildings(u,px,py,null);
+  const dx=px-u.x,dy=py-u.y,dd=Math.hypot(dx,dy)||1,sp=u.d.spd*SPEED*1.1*(onFlood(u)?.45:1);
+  u.x+=dx/dd*sp*dt;u.y+=dy/dd*sp*dt;u.moving=true;u.phase+=dt*sp*.22;if(Math.abs(dy)>.5)u.face=dy>0?1:-1;
+  return true}
 function updateUnits(dt){
   const S={p:G.side.p,e:G.side.e};
   for(const u of G.units){
@@ -1667,6 +1693,7 @@ function updateUnits(dt){
     u.retarget-=dt;
     if(u.target&&u.target.dead){u.target=null;u.locked=false}
     if(!u.locked&&(!u.target||u.retarget<=0)){const nt=findTarget(u);if(nt!==u.target){u.target=nt;u.cd=Math.max(u.cd,.35)}u.retarget=.3}
+    if(u.d.hide&&lurkStep(u,dt))continue;
     const t=u.target;if(!t){u.moving=false;continue}
     const reach=Math.hypot(t.x-u.x,t.y-u.y)-t.r-u.r;
     if(t.isPosta){if(t.owner===u.side){u.target=null;continue}if(Math.hypot(t.x-u.x,t.y-u.y)<12){u.moving=false;continue}}
