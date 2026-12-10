@@ -167,6 +167,17 @@ body{background:var(--bg);color:var(--parch);font-family:var(--f-body);overflow:
 .deckmeta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
 .deckmeta b{color:var(--parch)}
 .warn{color:#f0b35a;font-size:13px;margin:0}
+.panel.rank{max-width:420px;max-height:92%}.panel.rank h3{font-size:28px}.rksub{margin:-4px 0 0;font-size:14px;opacity:.75}
+.rkname{display:grid;gap:6px;padding:10px;border-radius:8px;background:rgba(255,255,255,.35)}.rkname label{font-weight:700}
+.rkrow{display:flex;gap:8px}.rkrow input{flex:1;min-width:0;min-height:44px;font-size:16px;padding:8px 10px;border:1px solid #7a6040;border-radius:6px;background:#fffaf0;color:#2a1c12}
+.rkerr{margin:0;color:#9b2a1c;font-weight:700;font-size:14px;min-height:1em}
+.rkme{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;border-radius:8px;background:#2f6fd6;color:#fff;font-weight:800}
+.rkme:empty{display:none}
+.rklist{list-style:none;margin:0;padding:0;overflow:auto;max-height:46vh;border-radius:8px;background:rgba(255,255,255,.3)}
+.rklist li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid rgba(122,96,64,.25);font-variant-numeric:tabular-nums}
+.rklist li .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}.rklist li .p{font-weight:800;opacity:.8}.rklist li .w{font-weight:800}
+.rklist li.me{background:#cfe0ff}.rklist li.t1 .p{color:#b8860b}.rklist li.t2 .p{color:#7d8794}.rklist li.t3 .p{color:#a0522d}
+.rklist li.gap{display:block;text-align:center;opacity:.6;padding:4px}.rklist .msg{display:block;padding:16px;text-align:center}
 .panel.upd h3{font-size:26px}.panel.upd p{margin:0}
 .updAuto{display:flex;gap:10px;align-items:center;font-weight:700;min-height:44px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.35);cursor:pointer}
 .updAuto input{width:22px;height:22px;flex:none;accent-color:#2f6fd6}
@@ -335,6 +346,7 @@ body{background:var(--bg);color:var(--parch);font-family:var(--f-body);overflow:
         <div class="stack">
           <button class="btn" id="goCamp">Campaña</button>
           <button class="btn ghost" id="goFree">Batalla libre</button>
+          <button class="btn ghost" id="goRank">Ranking mundial</button>
         </div>
         <p class="swipehint">Deslizá hacia los costados para ir a la tienda, tu mazo y los comandantes</p>
       </div>
@@ -429,6 +441,20 @@ body{background:var(--bg);color:var(--parch);font-family:var(--f-body);overflow:
     <p id="updTxt">Hay una actualización con mejoras y novedades.</p>
     <label class="updAuto"><input type="checkbox" id="updAuto"> Actualizar automáticamente de ahora en adelante</label>
     <div class="row"><button class="btn" id="updGo">Actualizar</button><button class="btn ghost" id="updLater">Más tarde</button></div>
+  </div>
+</div>
+  <div class="modal" id="rankModal" hidden>
+  <div class="panel rank" role="dialog" aria-modal="true" aria-labelledby="rkT">
+    <h3 id="rkT">Ranking mundial</h3>
+    <p class="rksub">Los 100 jugadores con más batallas ganadas.</p>
+    <form id="rkNameF" class="rkname" hidden>
+      <label for="rkName">Tu nombre en el ranking</label>
+      <div class="rkrow"><input id="rkName" maxlength="16" autocomplete="off" placeholder="Ej: Granadero_77"><button class="btn" type="submit">Guardar</button></div>
+      <p class="rkerr" id="rkErr" aria-live="polite"></p>
+    </form>
+    <div class="rkme" id="rkMe"></div>
+    <ol class="rklist" id="rkList"></ol>
+    <div class="row"><button class="btn ghost" id="rkEdit" type="button">Cambiar nombre</button><button class="btn ghost" id="rkClose" type="button">Cerrar</button></div>
   </div>
 </div>
   <div class="modal" id="cardModal" hidden>
@@ -2726,7 +2752,7 @@ function showEnd(){
   let sub=`Fortines derribados: ${pc===3?'Comandancia tomada':pc} a ${ec===3?'Comandancia tomada':ec}`;
   const next=document.getElementById('nextBtn'),again=document.getElementById('againBtn'),menuB=document.getElementById('menuBtn');
   next.hidden=true;const rw=document.getElementById('resReward');rw.hidden=true;rw.innerHTML='';
-  const won=r==='p',prize=grantReward(won,CUR.level!=null?CUR.level:3,pc);
+  const won=r==='p',prize=grantReward(won,CUR.level!=null?CUR.level:3,pc);if(won)rankWin();
   const pz=document.getElementById('resPrize');pz.hidden=false;
   pz.innerHTML=`<p class="eyebrow">Botín</p><div class="coinline"><span class="coin"></span>+${prize.coins} monedas</div><div class="rwcards"></div>`;
   for(const k in prize.cards){const t=cardTile(k,'');t.insertAdjacentHTML('beforeend',`<span class="plus">+${prize.cards[k]}</span>`);pz.querySelector('.rwcards').appendChild(t)}
@@ -2759,6 +2785,7 @@ document.getElementById('resumeBtn').addEventListener('click',()=>{SFX.click();r
 document.getElementById('quitBtn').addEventListener('click',()=>{SFX.click();pauseEl.hidden=true;if(G){G.paused=false;endGame('e')}});
 function goBack(){
   {const um=document.getElementById('updModal');if(um&&!um.hidden){document.getElementById('updLater').click();return true}}
+  {const rm=document.getElementById('rankModal');if(rm&&!rm.hidden){rm.hidden=true;return true}}
   if(!modal.hidden){modal.hidden=true;return true}
   if(!pauseEl.hidden){resumeGame();return true}
   if(inBattle()){pauseGame();return true}
@@ -2783,6 +2810,64 @@ function toast(t){let el=document.getElementById('toast');if(!el){el=document.cr
   el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),1800)}
 if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()){
   capOn('backButton',onBack);capOn('pause',()=>{SFX.suspend();pauseGame()});capOn('resume',()=>{SFX.resume()})}
+
+
+/* ---------- ranking mundial (Firebase: Auth anónima + Firestore por REST) ---------- */
+const FB={apiKey:'',projectId:''}; // completar con los datos del proyecto de Firebase
+const RK={st:{name:'',uid:'',refresh:'',synced:0,pending:0},tok:'',tokExp:0,busy:false,timer:0};
+try{Object.assign(RK.st,JSON.parse(localStorage.getItem('fortines.rank')||'{}'))}catch(e){}
+const rkSave=()=>{try{localStorage.setItem('fortines.rank',JSON.stringify(RK.st))}catch(e){}};
+const rkOn=()=>!!(FB.apiKey&&FB.projectId);
+const BAD=['puto','puta','pija','verga','concha','choto','orto','culo','mierda','forro','boludo','pelotudo','trolo','mogolico','coger','garch','chupala','chupame','pene','sexo','porno','nazi','hitler','idiota','imbecil','marica','maricon','trava','sorete','cagar','cagon','teta','poronga','ojete','pajero','paja','turra','trola','zorra','perra','bolud','pelotud','conchud','hdp','lpm','lpqtp','ctm','ptm','fuck','shit','bitch','dick','cock','pussy','nigg','negrod','fag','cunt','whore','porn','rape','violar','violad','pedof','pedo','gay','retrasad','down','mongol','cancer','sida','kkk','isis'];
+const SHORT=new Set(['puto','puta','pija','orto','culo','paja','pene','teta','pedo','gay','down','hdp','lpm','ctm','ptm','kkk']);
+function rkNorm(t){return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/0/g,'o').replace(/[1!|]/g,'i').replace(/3/g,'e').replace(/[4@]/g,'a').replace(/[5$]/g,'s').replace(/7/g,'t').replace(/8/g,'b').replace(/ñ/g,'n')}
+function rkBad(name){const n=rkNorm(name),glued=n.replace(/[^a-z]/g,'').replace(/(.)\1+/g,'$1'),toks=n.split(/[^a-z]+/).filter(Boolean).map(t=>t.replace(/(.)\1+/g,'$1'));
+  for(const w of BAD){const w1=w.replace(/(.)\1+/g,'$1');if(SHORT.has(w)){if(toks.some(t=>t===w1||t.startsWith(w1)&&t.length<=w1.length+2))return true}else if(glued.includes(w1))return true}return false}
+function rkCheck(raw){const v=raw.replace(/\s+/g,' ').trim();
+  if(v.length<3)return['','Tiene que tener al menos 3 caracteres.'];if(v.length>16)return['','Máximo 16 caracteres.'];
+  if(!/^[A-Za-z0-9ÁÉÍÓÚáéíóúÑñÜü _.\-]+$/.test(v))return['','Solo letras, números, espacio, punto, guion y guion bajo.'];
+  if(rkBad(v))return['','Ese nombre no está permitido. Probá con otro.'];return[v,'']}
+async function rkAuth(){if(RK.tok&&Date.now()<RK.tokExp)return RK.tok;
+  let r;if(RK.st.refresh){r=await fetch('https://securetoken.googleapis.com/v1/token?key='+FB.apiKey,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(RK.st.refresh)});
+    if(r.ok){const j=await r.json();RK.tok=j.id_token;RK.tokExp=Date.now()+(+j.expires_in-60)*1000;RK.st.refresh=j.refresh_token;RK.st.uid=j.user_id;rkSave();return RK.tok}}
+  r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+FB.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"returnSecureToken":true}'});
+  if(!r.ok)throw new Error('auth');const j=await r.json();RK.tok=j.idToken;RK.tokExp=Date.now()+(+j.expiresIn-60)*1000;RK.st.refresh=j.refreshToken;RK.st.uid=j.localId;RK.st.synced=0;rkSave();return RK.tok}
+const FS=()=>`https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents`;
+async function rkWrite(wins){const tok=await rkAuth(),name=`projects/${FB.projectId}/databases/(default)/documents/ranking/${RK.st.uid}`;
+  const r=await fetch(FS()+':commit',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},
+    body:JSON.stringify({writes:[{update:{name,fields:{name:{stringValue:RK.st.name},wins:{integerValue:String(wins)}}},updateTransforms:[{fieldPath:'t',setToServerValue:'REQUEST_TIME'}]}]})});
+  if(!r.ok)throw new Error('write '+r.status);return true}
+async function rkSync(){if(!rkOn()||!RK.st.name||RK.busy)return;RK.busy=true;clearTimeout(RK.timer);
+  try{const target=RK.st.synced+(RK.st.pending>0?1:0);await rkWrite(target);if(target>RK.st.synced){RK.st.synced=target;RK.st.pending--}rkSave()}
+  catch(e){}finally{RK.busy=false}
+  if(RK.st.pending>0)RK.timer=setTimeout(rkSync,47000)} // el servidor acepta una victoria cada 45 s
+function rankWin(){RK.st.pending=(RK.st.pending||0)+1;rkSave();rkSync()}
+async function rkQuery(body){const r=await fetch(FS()+body.u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body.b)});if(!r.ok)throw new Error('q');return r.json()}
+async function rkLoad(){const L=document.getElementById('rkList'),M=document.getElementById('rkMe');
+  if(!rkOn()){L.innerHTML='<li class="msg">El ranking se activa en la próxima versión del juego.</li>';M.textContent='';return}
+  L.innerHTML='<li class="msg">Cargando…</li>';
+  try{const top=await rkQuery({u:':runQuery',b:{structuredQuery:{from:[{collectionId:'ranking'}],orderBy:[{field:{fieldPath:'wins'},direction:'DESCENDING'}],limit:100}}});
+    const rows=top.filter(x=>x.document).map(x=>({id:x.document.name.split('/').pop(),name:x.document.fields.name.stringValue,wins:+x.document.fields.wins.integerValue}));
+    const myW=RK.st.synced+(RK.st.pending||0);let myPos=null;
+    if(RK.st.uid&&RK.st.name){const c=await rkQuery({u:':runAggregationQuery',b:{structuredAggregationQuery:{structuredQuery:{from:[{collectionId:'ranking'}],where:{fieldFilter:{field:{fieldPath:'wins'},op:'GREATER_THAN',value:{integerValue:String(RK.st.synced)}}}},aggregations:[{alias:'n',count:{}}]}}});
+      myPos=1+(+((c[0]&&c[0].result&&c[0].result.aggregateFields.n.integerValue)||0))}
+    L.innerHTML='';let inTop=false;
+    rows.forEach((r,i)=>{const li=document.createElement('li');const me=r.id===RK.st.uid;if(me)inTop=true;li.className=(me?'me ':'')+(i<3?'t'+(i+1):'');
+      li.innerHTML='<span class="p"></span><span class="n"></span><span class="w"></span>';li.children[0].textContent='#'+(i+1);li.children[1].textContent=r.name;li.children[2].textContent=r.wins;L.appendChild(li)});
+    if(!rows.length)L.innerHTML='<li class="msg">Todavía nadie ganó una batalla. ¡Podés ser el primero!</li>';
+    if(RK.st.name&&myPos&&!inTop){const g=document.createElement('li');g.className='gap';g.textContent='⋯';L.appendChild(g);
+      const li=document.createElement('li');li.className='me';li.innerHTML='<span class="p"></span><span class="n"></span><span class="w"></span>';li.children[0].textContent='#'+myPos;li.children[1].textContent=RK.st.name;li.children[2].textContent=RK.st.synced;L.appendChild(li)}
+    M.textContent='';if(RK.st.name){const a=document.createElement('span'),b=document.createElement('span');a.textContent=RK.st.name;b.textContent=(myPos?'Puesto #'+myPos+' · ':'')+myW+(myW===1?' victoria':' victorias');M.append(a,b)}
+  }catch(e){L.innerHTML='<li class="msg">No se pudo cargar el ranking. Revisá la conexión.</li>'}}
+function rankOpen(){const m=document.getElementById('rankModal'),f=document.getElementById('rkNameF');f.hidden=!!RK.st.name;
+  document.getElementById('rkName').value=RK.st.name||'';document.getElementById('rkErr').textContent='';m.hidden=false;rkLoad()}
+document.getElementById('goRank').addEventListener('click',()=>{SFX.init&&SFX.init();rankOpen()});
+document.getElementById('rkClose').addEventListener('click',()=>{document.getElementById('rankModal').hidden=true});
+document.getElementById('rkEdit').addEventListener('click',()=>{const f=document.getElementById('rkNameF');f.hidden=false;document.getElementById('rkName').focus()});
+document.getElementById('rkNameF').addEventListener('submit',async e=>{e.preventDefault();const[v,err]=rkCheck(document.getElementById('rkName').value);
+  document.getElementById('rkErr').textContent=err;if(!v)return;const first=!RK.st.name;RK.st.name=v;rkSave();document.getElementById('rkNameF').hidden=true;
+  if(rkOn()){try{await rkWrite(RK.st.synced)}catch(e){}if(RK.st.pending)rkSync()}rkLoad();if(first)toast('¡Listo! Ya estás en el ranking')});
+if(RK.st.pending>0)setTimeout(rkSync,4000);
 
 /* ---------- actualizaciones desde Google Play ---------- */
 const UPD={auto:false,info:null,waiting:false};

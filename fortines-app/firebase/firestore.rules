@@ -1,0 +1,28 @@
+rules_version = '2';
+// Ranking mundial de Fortines.
+// Cada jugador (cuenta anónima) solo puede escribir su propio documento,
+// sumar de a UNA victoria y como mucho una cada 45 segundos.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    match /ranking/{uid} {
+      function okName(n) {
+        return n is string && n.size() >= 3 && n.size() <= 16
+          && n.matches('^[A-Za-z0-9ÁÉÍÓÚáéíóúÑñÜü _.-]+$');
+      }
+      function okShape() {
+        return request.resource.data.keys().hasOnly(['name', 'wins', 't'])
+          && okName(request.resource.data.name)
+          && request.resource.data.wins is int
+          && request.resource.data.t == request.time;
+      }
+      allow read: if true;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && okShape() && request.resource.data.wins >= 0 && request.resource.data.wins <= 1;
+      allow update: if request.auth != null && request.auth.uid == uid && okShape()
+        && (request.resource.data.wins == resource.data.wins
+            || (request.resource.data.wins == resource.data.wins + 1
+                && request.time > resource.data.t + duration.value(45, 's')));
+      allow delete: if false;
+    }
+  }
+}
